@@ -1,0 +1,13 @@
+Monte o dossiê deste cliente no formato do arquivo dossie-modelo.md, que está anexado. Vou colar abaixo o que temos dele: conversas, briefing, posts antigos, anotações de reunião.
+
+Como fazer:
+- Preencha as 11 seções, sem mudar os números delas.
+- Tire a voz das frases reais dele. Copie as frases entre aspas, sem melhorar.
+- Transforme cada "gosto disso" e "não quero aquilo" em uma regra numerada na seção 5.
+- Na seção 8 entra só o que aparece escrito no material. O que você deduziu não entra.
+- Onde o material não responde, deixe os colchetes: [perguntar ao cliente: …].
+
+No fim, faça uma lista das perguntas que faltam para o cliente, da mais importante para a menos importante, com no máximo 10.
+
+MATERIAL:
+[cole aqui]

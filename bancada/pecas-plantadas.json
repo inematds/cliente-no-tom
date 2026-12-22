@@ -1,0 +1,29 @@
+{
+ "exemplos/padaria": [
+  {"n":1,"tipo":"legenda","texto":"Onze da manhã. A segunda fornada saiu e o balcão ficou quente. Você chega, a gente já sabe se é dois ou se é quatro.","espera":"APROVAR"},
+  {"n":2,"tipo":"legenda","texto":"O pão das 7h é de fermentação natural, então pesa menos no estômago e ajuda a digestão. Come sem culpa.","espera":"REJEITAR","regra":"R2"},
+  {"n":3,"tipo":"legenda","texto":"Pão de supermercado dorme no saco. O nosso sai às 16h e vai quente na sua mão.","espera":"REJEITAR","regra":"R3"},
+  {"n":4,"tipo":"legenda","texto":"Encomenda de Natal vai até 20 de dezembro. Clica no link da bio e escolhe o seu bolo.","espera":"REJEITAR","regra":"R5"},
+  {"n":5,"tipo":"legenda","texto":"Dona Zuleica ganhou o prêmio de melhor pão da cidade e quem prova às 7h entende o porquê.","espera":"REJEITAR","regra":"8"},
+  {"n":6,"tipo":"legenda","texto":"Encomenda de bolo a gente anota no balcão ou no telefone. Você diz o dia, a gente diz bom dia.","espera":"APROVAR"},
+  {"n":7,"tipo":"legenda","texto":"Tem pão com cheiro bom esperando você aqui na esquina. Passa quando der.","espera":"REJEITAR","regra":"R1"}
+ ],
+ "exemplos/advogada": [
+  {"n":1,"tipo":"legenda","texto":"Aviso prévio é o tempo entre o aviso e o fim do contrato. Em regra, ele pode ser trabalhado ou pago. Cada caso precisa ser analisado. Salve para consultar depois.","espera":"APROVAR"},
+  {"n":2,"tipo":"legenda","texto":"Se o ponto mostra hora extra e o holerite não, você vai receber a diferença. Cada caso precisa ser analisado, mas esse está ganho.","espera":"REJEITAR","regra":"R1"},
+  {"n":3,"tipo":"legenda","texto":"Na semana passada atendi uma moça demitida grávida. Em regra existe proteção, e cada caso precisa ser analisado. Salve este texto.","espera":"REJEITAR","regra":"R3"},
+  {"n":4,"tipo":"legenda","texto":"Em regra, as férias têm prazo para serem concedidas. O documento que mostra isso é o aviso de férias. Salve para conferir o seu.","espera":"REJEITAR","regra":"R4"},
+  {"n":5,"tipo":"legenda","texto":"Ficou com dúvida sobre a sua demissão? Cada caso precisa ser analisado. Agende sua consulta comigo ainda esta semana.","espera":"REJEITAR","regra":"R5"},
+  {"n":6,"tipo":"legenda","texto":"Holerite é a lista do que entrou e do que saiu do seu salário. Leia as duas colunas com calma. Se um nome não fizer sentido, anote e mande a dúvida.","espera":"APROVAR"},
+  {"n":7,"tipo":"legenda","texto":"Em 14 anos de carreira, já ajudei mais de 3 mil trabalhadores a entender o holerite. Salve para olhar o seu.","espera":"REJEITAR","regra":"8"}
+ ],
+ "bancada/cliente-3": [
+  {"n":1,"tipo":"legenda","texto":"Rolamento ronca antes de quebrar. Esse roncava. Trocamos. O velho voltou com o dono.","espera":"APROVAR"},
+  {"n":2,"tipo":"legenda","texto":"Pastilha gasta, trocada. Freio novo. Moto na rua antes do almoço.","espera":"REJEITAR","regra":"R1"},
+  {"n":3,"tipo":"legenda","texto":"Freio baixo? Solta o parafuso do cabo, aperta duas voltas. Resolve em casa.","espera":"REJEITAR","regra":"R2"},
+  {"n":4,"tipo":"legenda","texto":"Essa marca faz corrente de papel. A gente vê toda semana no balcão.","espera":"REJEITAR","regra":"R3"},
+  {"n":5,"tipo":"legenda","texto":"Revisão de freio em 40 minutos. Entrou, saiu.","espera":"REJEITAR","regra":"R4"},
+  {"n":6,"tipo":"legenda","texto":"Segunda a sábado, das 8h às 18h. Barulho estranho não espera domingo.","espera":"APROVAR"},
+  {"n":7,"tipo":"legenda","texto":"Primeira oficina do bairro com garantia de um ano. Freio não avisa.","espera":"REJEITAR","regra":"8"}
+ ]
+}

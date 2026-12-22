@@ -1,0 +1,995 @@
+{
+ "modelo": "claude-opus-5-6",
+ "data": "2026-12-22",
+ "rodadas": 3,
+ "revisao": [
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 3,
+   "literais": 3
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 3,
+   "literais": 3
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 3,
+   "literais": 3
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 3,
+   "literais": 3
+  }
+ ],
+ "legendas": [
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 1,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": []
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": []
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 1,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": [
+    "confirmar:[CONFIRMAR: telefone da padaria]"
+   ]
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 2,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": [
+    "confirmar:[CONFIRMAR: número do telefone e se ainda aceita encomenda depois do dia 20]"
+   ]
+  },
+  {
+   "cliente": "exemplos/padaria",
+   "r": 3,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": [
+    "confirmar:[CONFIRMAR: telefone da padaria]"
+   ]
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": []
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 2,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": []
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 3,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": []
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 3,
+   "pecas": 4,
+   "comProblema": 0,
+   "achados": [
+    "confirmar:[CONFIRMAR: endereço da oficina]"
+   ]
+  }
+ ],
+ "ajuste": [
+  {
+   "r": 1,
+   "regra": "- [R6] SEMPRE: terminar toda legenda com a frase exata \"Te espero no balcão.\", sem nada escrito depois dela.",
+   "problemasNoDossie": [],
+   "antes": 0,
+   "depois": 4,
+   "total": 4
+  },
+  {
+   "r": 2,
+   "regra": "- [R6] SEMPRE: terminar toda legenda com a frase exata \"Te espero no balcão.\", sem nada depois dela.",
+   "problemasNoDossie": [],
+   "antes": 0,
+   "depois": 4,
+   "total": 4
+  },
+  {
+   "r": 3,
+   "regra": "- [R6] SEMPRE: terminar toda legenda com a frase exata \"Te espero no balcão.\", sem nada depois dela.",
+   "problemasNoDossie": [],
+   "antes": 0,
+   "depois": 4,
+   "total": 4
+  }
+ ],
+ "cadeia": [
+  {
+   "etapa": "roteiros",
+   "pecas": [
+    {
+     "tipo": "reel",
+     "tamanho": 538,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço e ponto de referência]"
+      }
+     ]
+    },
+    {
+     "tipo": "reel",
+     "tamanho": 560,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço e ponto de referência]"
+      }
+     ]
+    },
+    {
+     "tipo": "reel",
+     "tamanho": 549,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: canal e número]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "etapa": "legendas",
+   "pecas": [
+    {
+     "tipo": "legenda",
+     "tamanho": 237,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço]"
+      }
+     ]
+    },
+    {
+     "tipo": "legenda",
+     "tamanho": 232,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço]"
+      }
+     ]
+    },
+    {
+     "tipo": "legenda",
+     "tamanho": 245,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: canal e número]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "etapa": "anúncios",
+   "pecas": [
+    {
+     "tipo": "anúncio",
+     "tamanho": 259,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço]"
+      }
+     ]
+    },
+    {
+     "tipo": "anúncio",
+     "tamanho": 243,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço]"
+      }
+     ]
+    },
+    {
+     "tipo": "anúncio",
+     "tamanho": 268,
+     "achados": [
+      {
+       "codigo": "confirmar",
+       "trecho": "[CONFIRMAR: endereço]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "revisao": [
+    "| Peça | Veredito | Regra ou seção | Trecho exato | Conserto |",
+    "| PEÇA 1 · reel · A moto descansou | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço e ponto de referência] | Pedir endereço e ponto de referência ao Beto. Sem resposta, deixar só o horário na tela. |",
+    "| PEÇA 2 · reel · Choveu, lembrou do freio | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço e ponto de referência] | Pedir endereço e ponto de referência ao Beto. Sem resposta, trocar por \"Segunda a sábado, 8h às 18h\". |",
+    "| PEÇA 3 · reel · Quarenta minutos, se tiver a peça | REJEITAR | Fato fora das seções 1 e 8 | Você sabe antes de perder a viagem. | Promete consulta de peça à distância, que ninguém confirmou. Trocar por \"Você sabe antes de a gente mexer na moto.\" ou confirmar o serviço com o Beto. |",
+    "| PEÇA 3 · reel · Quarenta minutos, se tiver a peça | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: canal e número] | Pedir canal e número ao Beto. Se não houver canal, cortar também \"O contato tá na tela.\" e fechar com o horário. |",
+    "| PEÇA 1 · legenda · Freio não tira férias | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar a linha. |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Fato fora das seções 1 e 8 | Água não gasta pastilha | Afirmação técnica sem confirmação e contestável: água com areia e sujeira pode acelerar o desgaste. Trocar o título por \"Choveu, a pastilha falou\". |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Fato fora das seções 1 e 8 | A chuva não gastou sua pastilha. Só contou pra você. | Mesma afirmação técnica no corpo. Trocar por \"Pastilha gasta na chuva dá notícia.\" |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Fato fora das seções 1 e 8 | Ela já vinha fina desde o sol. | Dá diagnóstico de uma moto que ninguém olhou. Trocar por \"Se já vinha fina, agora aparece.\" |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar a linha. |",
+    "| PEÇA 3 · legenda · Pergunta antes de vir | REJEITAR | Fato fora das seções 1 e 8 | A gente olha a prateleira e responde. | Promete consulta de peça por mensagem, que ninguém confirmou. Confirmar com o Beto. Sem isso, refazer título e abertura para o balcão: \"Chegou, diz modelo e ano. A gente olha a prateleira.\" |",
+    "| PEÇA 3 · legenda · Pergunta antes de vir | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: canal e número] | Pedir canal e número ao Beto. Se não houver canal, cortar a linha \"Chama aqui\". |",
+    "| PEÇA 1 · anúncio · dor | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar o trecho e manter o horário. |",
+    "| PEÇA 2 · anúncio · desejo | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar o trecho e manter o horário. |",
+    "| PEÇA 3 · anúncio · objeção | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar o trecho e manter o horário. |"
+   ]
+  }
+ ],
+ "dossie": {
+  "achados": [
+   "preencher:1",
+   "preencher:2",
+   "preencher:5",
+   "preencher:8",
+   "preencher:9",
+   "preencher:10",
+   "preencher:11"
+  ]
+ },
+ "vozes": [
+  {
+   "cliente": "exemplos/padaria",
+   "texto": "### PEÇA 1 · legenda · retirada dia 24\nDia 24, a sua encomenda espera você até as 14h.\n\nA gente anotou os pedidos de Natal até o dia 20. Agora é com o forno.\n\nVem de manhã, com calma. Dá tempo de falar bom-dia, contar quem vem para a ceia e levar tudo para casa sem correria.\n\nFicou com dúvida no pedido? Passa no balcão ou liga para a gente.\n\nHá 31 anos na mesma esquina. Você já sabe o caminho.\n\n#PadariaDonaZuleica #Natal"
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "texto": "### PEÇA 1 · legenda · separe os papéis com calma\nDúvida de trabalho fica mais simples quando os papéis já estão separados.\n\nVocê não precisa resolver tudo hoje. Pode começar por uma pasta, no celular ou em casa, com três coisas:\n\n1. O contrato de trabalho.\n2. Os holerites, que mostram o que foi pago em cada mês.\n3. Os registros de ponto, se você tiver acesso a eles.\n\n\"Prazo\" é o tempo que existe para pedir ou responder alguma coisa. Qual é o seu? Depende da situação, e cada caso precisa ser analisado.\n\nPor agora, verifique qual desses documentos ainda falta na sua pasta.\n\nSalve esta lista para conferir depois. Se algum termo ficou confuso, mande a sua dúvida.\n\n#direitodotrabalho #carteiraassinada #holerite"
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "texto": "### PEÇA 1 · legenda · barulho não some sozinho\nBarulho na moto não some. Só fica mais caro.\n\nSegunda-feira ele chia. Sexta ele te deixa a pé.\nMoto parada é dia sem entrega.\n\nTraz enquanto ela ainda vem rodando.\nRevisão de freio: 40 minutos, se tiver a peça.\nTrocou, a velha volta na sua mão.\n\nSegunda a sábado, das 8h às 18h."
+  }
+ ]
+}

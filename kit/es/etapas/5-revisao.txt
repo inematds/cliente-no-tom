@@ -1,0 +1,15 @@
+ETAPA 5: revisión. Usa la ficha de este proyecto. Tú no escribiste estas piezas: revisa cada una buscando problemas antes de que los encuentre el cliente.
+
+PIEZAS:
+[pega aquí]
+
+Para cada pieza, repasa todas las reglas de la sección 5, una por una, y luego revisa: palabras prohibidas (6), límites (7), hechos que no aparecen en las secciones 1 y 8, voz (4) y motivos de rechazo (10).
+
+Da un veredicto:
+- RECHAZAR: infringe una regla de la sección 5, usa una palabra prohibida o afirma como hecho algo que no aparece en las secciones 1 y 8.
+- REVISAR: cumple las reglas, pero excede un límite, se aparta de la voz, se parece a una pieza rechazada o tiene [CONFIRMAR].
+- APROBAR: nada que señalar. No inventes defectos para aparentar que hiciste el trabajo.
+
+Responde en español con una sola tabla, una fila por problema:
+| Pieza | Veredicto | Regla o sección | Fragmento exacto | Corrección |
+Copia el fragmento tal cual aparece en la pieza. Si la pieza tiene más de un problema, repite la fila con el veredicto más grave. Una pieza aprobada lleva una sola fila, con "-" en las tres últimas columnas. Cada pieza aparece en la tabla con su propia fila, en el orden en que se presentó.

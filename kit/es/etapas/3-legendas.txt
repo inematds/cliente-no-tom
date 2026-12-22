@@ -1,0 +1,7 @@
+ETAPA 3: leyendas. Usa la ficha de este proyecto.
+
+Guiones listos: [pega aquí]
+
+Escribe en español de América Latina una leyenda para cada guion. Debe complementar lo que mostró la pieza, en vez de repetirlo. La primera línea tiene que funcionar por sí sola, porque es la única que aparece antes de "más". Respeta el límite de caracteres y de hashtags de la sección 7.
+
+Usa el formato "### PIEZA 1 · leyenda · título corto", con el mismo número del guion.

@@ -1,0 +1,13 @@
+Create this client’s client file in English using the format in the attached client-file-template.md. I’ll paste what we have from the client below: conversations, the brief, old posts, and meeting notes.
+
+How to do it:
+- Fill in all 11 sections without changing their numbers.
+- Use the client’s actual wording to capture their voice. Copy their phrases in quotation marks, without polishing them.
+- Turn each "I like this" and "I don’t want that" into a numbered rule in section 5.
+- Include only what is explicitly stated in the material in section 8. Leave out anything you inferred.
+- Where the material doesn’t provide an answer, keep the brackets: [ask the client: …].
+
+At the end, list the remaining questions for the client from most to least important, with a maximum of 10.
+
+MATERIAL:
+[paste here]

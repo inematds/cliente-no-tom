@@ -1,0 +1,7 @@
+STEP 3: captions. Use this project's client file.
+
+Scripts ready: [paste here]
+
+Write a caption in English for each script. The caption should add to what the piece showed rather than repeat it. The first line needs to stand on its own, because it's the only line visible before "more". Follow the character and hashtag limits in section 7.
+
+Use the format "### PIECE 1 · caption · short title", with the same number as the script.

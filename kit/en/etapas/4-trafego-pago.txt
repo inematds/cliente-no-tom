@@ -1,0 +1,13 @@
+STEP 4: from organic content to an ad. Use this project's client file.
+
+Piece that performed well organically: [paste the text and, if available, the results]
+Ad objective: [WhatsApp message, store visit, sign-up…]
+Who will see it: [people who are unfamiliar with the client, people who have already visited…]
+
+People who see the ad are unfamiliar with the client and didn't ask to see it. Write 3 versions in English, each with a different angle: the pain point, the desire, and the most common objection. In each version:
+- primary text, with the main idea in the first line
+- headline, up to 40 characters
+- what appears in the image or in the first 3 seconds
+- one call to action that matches the objective
+
+Use the format "### PIECE 1 · ad · angle". The same rules and confirmed facts apply: ads don't get a license to exaggerate.

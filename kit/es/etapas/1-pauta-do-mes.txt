@@ -1,0 +1,14 @@
+ETAPA 1: pauta del mes. Usa la ficha de este proyecto.
+
+Mes: [mes y año]
+Objetivo del mes (solo uno, con una cifra si la hay): [ej.: llenar la agenda de pedidos de Navidad para el día 20]
+Cuántas piezas: [ej.: 4 reels, 4 carruseles, 8 stories]
+Fechas y novedades: [qué pasa este mes]
+Qué se publicó el mes pasado: [temas, para no repetirlos]
+
+Entrega en español de América Latina:
+1. La línea editorial del mes: de 2 a 4 temas, una línea por tema, explicando cómo contribuye cada uno al objetivo.
+2. Una tabla con: n.º | fecha | formato | tema | gancho (la primera frase, con la voz del cliente) | qué hace la persona después de ver la pieza | regla de la ficha que requiere atención.
+3. "Falta confirmar": qué necesitas que le preguntemos al cliente antes de escribir.
+
+La pauta está lista cuando cada fila contribuye al objetivo, ningún gancho se repite y ningún tema incumple una regla.

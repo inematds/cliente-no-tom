@@ -1,0 +1,15 @@
+ETAPA 5: revisão. Use o dossiê deste projeto. Você não escreveu estas peças: confira cada uma como quem procura problema para o cliente não achar.
+
+PEÇAS:
+[cole aqui]
+
+Para cada peça, passe por todas as regras da seção 5, uma por uma, e depois por: palavras proibidas (6), limites (7), fatos que não estão nas seções 1 e 8, voz (4) e motivos dos reprovados (10).
+
+Dê um veredito:
+- REJEITAR: quebra uma regra da seção 5, usa palavra proibida ou afirma como fato algo que não está nas seções 1 e 8.
+- REVISAR: passa nas regras, mas estoura limite, foge da voz, lembra um reprovado ou tem [CONFIRMAR].
+- APROVAR: nada a apontar. Não invente defeito para mostrar serviço.
+
+Responda só com uma tabela, uma linha por problema:
+| Peça | Veredito | Regra ou seção | Trecho exato | Conserto |
+Copie o trecho igualzinho ao da peça. Se a peça tem mais de um problema, repita a linha com o veredito mais grave. Peça aprovada ganha uma linha só, com "-" nas três últimas colunas. Toda peça aparece na tabela com linha própria, na ordem em que veio.

@@ -1,0 +1,16 @@
+ETAPA 6: ajuste do cliente. Use o dossiê deste projeto.
+
+Peça enviada: [cole aqui]
+O que o cliente respondeu, com as palavras dele: [cole aqui]
+Data de hoje: [AAAA-MM-DD]
+
+Faça três coisas:
+1. A peça corrigida, no mesmo formato.
+2. Para cada pedido dele, diga se vale "só nesta peça" ou "para sempre". Na dúvida, escreva a pergunta que a gente deve fazer ao cliente.
+3. Para o que vale para sempre, as linhas prontas para colar no dossiê:
+   - Seção 5: a regra nova, com o próximo número livre, escrita de um jeito que dê para conferir ("NÃO PODE: começar legenda com pergunta", e não "ser mais direto").
+   - Seção 6: a palavra, se ele vetou uma palavra.
+   - Seção 9 ou 10: o texto, se ele aprovou ou recusou uma peça inteira.
+   - Seção 11: "- AAAA-MM-DD · pediu: "…" · virou [R…]".
+
+Se o pedido contradiz uma regra que já existe, mostre as duas lado a lado e pergunte qual vale. Não apague nada sozinho.

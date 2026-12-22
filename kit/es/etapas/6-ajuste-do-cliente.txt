@@ -1,0 +1,16 @@
+ETAPA 6: ajuste del cliente. Usa la ficha de este proyecto.
+
+Pieza enviada: [pega aquí]
+Lo que respondió el cliente, con sus propias palabras: [pega aquí]
+Fecha de hoy: [AAAA-MM-DD]
+
+Haz tres cosas:
+1. La pieza corregida, en el mismo formato.
+2. Para cada pedido del cliente, indica si aplica "solo en esta pieza" o "para siempre". Si tienes dudas, escribe la pregunta que debemos hacerle al cliente.
+3. Para lo que aplica para siempre, escribe las líneas listas para pegar en la ficha:
+   - Sección 5: la regla nueva, con el siguiente número disponible, redactada de forma que se pueda verificar ("NO PUEDE: empezar una leyenda con una pregunta", y no "ser más directo").
+   - Sección 6: la palabra, si el cliente vetó alguna.
+   - Sección 9 o 10: el texto, si el cliente aprobó o rechazó una pieza completa.
+   - Sección 11: "- AAAA-MM-DD · pidió: "…" · se convirtió en [R…]".
+
+Si el pedido contradice una regla que ya existe, muestra las dos lado a lado y pregunta cuál aplica. No borres nada por tu cuenta.

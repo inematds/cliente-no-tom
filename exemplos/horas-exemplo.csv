@@ -1,0 +1,9 @@
+mes,cliente,etapa,horas,pecas
+2026-11,Padaria,pauta,3,12
+2026-11,Padaria,roteiros,9,12
+2026-11,Padaria,legendas,4,12
+2026-11,Padaria,revisao,3,12
+2026-12,Padaria,pauta,1.5,16
+2026-12,Padaria,roteiros,7,16
+2026-12,Padaria,legendas,2,16
+2026-12,Padaria,revisao,4.5,16

@@ -1,0 +1,15 @@
+STEP 5: review. Use this project's client file. You didn't write these pieces: check each one for problems before the client finds them.
+
+PIECES:
+[paste here]
+
+For each piece, check every rule in section 5, one by one, then check for: banned words (6), limits (7), facts that don't appear in sections 1 and 8, voice (4), and reasons previous pieces were rejected (10).
+
+Give a verdict:
+- REJECT: breaks a rule in section 5, uses a banned word, or presents something as fact that doesn't appear in sections 1 and 8.
+- REVISE: follows the rules, but exceeds a limit, strays from the voice, resembles a rejected piece, or contains [CONFIRM].
+- APPROVE: no issues to flag. Don't invent a problem just to show you did the work.
+
+Respond in English with only a table, one row per issue:
+| Piece | Verdict | Rule or section | Exact excerpt | Fix |
+Copy the excerpt exactly as it appears in the piece. If a piece has more than one issue, use a separate row for each issue and repeat the most severe verdict on every row for that piece. An approved piece gets just one row, with "-" in the last three columns. Every piece appears in the table on its own row, in the order it was submitted.

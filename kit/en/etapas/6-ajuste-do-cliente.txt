@@ -1,0 +1,16 @@
+STEP 6: client feedback. Use this project's client file.
+
+Piece sent: [paste here]
+What the client said, in their own words: [paste here]
+Today's date: [YYYY-MM-DD]
+
+Do three things:
+1. Provide the revised piece in English, in the same format.
+2. For each request, say whether it applies "to this piece only" or "to all future pieces". If you're unsure, write the question we should ask the client.
+3. For anything that applies to all future pieces, provide lines ready to paste into the client file:
+   - Section 5: the new rule, using the next available number and phrased so compliance can be checked ("MUST NOT: start a caption with a question", not "be more direct").
+   - Section 6: the word, if the client banned a word.
+   - Section 9 or 10: the text, if the client approved or rejected an entire piece.
+   - Section 11: "- YYYY-MM-DD · requested: "…" · became [R…]".
+
+If a request conflicts with an existing rule, show both side by side and ask which one applies. Don't delete anything on your own.

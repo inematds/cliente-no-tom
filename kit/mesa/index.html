@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesa da equipe · Cliente no Tom</title>
+<style>
+:root{--bg:#0c0c10;--card:#16161c;--line:#2b2b35;--ink:#f4f4f5;--mut:#a8a8b3;--amb:#FACC15;--ok:#4ade80;--mal:#fb7185;--med:#fdba74}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}h1,h2{font-family:Sora,system-ui,sans-serif;line-height:1.2;text-wrap:balance}h1{font-size:1.9rem;margin:6px 0}h2{font-size:1.25rem;margin:0 0 6px}
+p{margin:6px 0;color:var(--mut)}a{color:var(--amb)}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav[role=tablist]{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+button{font:600 1rem Inter,system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-selected=true]{border-color:var(--amb);color:var(--amb)}.go{background:var(--amb);color:#0c0c10;border-color:var(--amb)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}section[hidden]{display:none}
+label{display:block;font-weight:600;margin:14px 0 6px}textarea{width:100%;min-height:150px;background:#0f0f14;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.5 ui-monospace,monospace;resize:vertical}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.saida{margin-top:18px}
+.item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.item b{font-family:Sora,system-ui,sans-serif}.item ul{margin:6px 0 0;padding-left:20px}
+.ok{color:var(--ok)}.mal{color:var(--mal)}.med{color:var(--med)}
+.rola{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0f0f14;border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,monospace;max-height:320px;overflow:auto}.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.linha p{margin:2px 0;flex:1 1 260px}summary{cursor:pointer;color:var(--mut);min-height:32px}
+.grande{font:800 2rem Sora,system-ui,sans-serif}
+</style>
+</head>
+<body><main>
+<header><div><strong style="color:var(--amb)">Cliente no Tom</strong><h1 data-t="titulo"></h1></div><div id="linguas"><a href="?l=pt">PT</a> · <a href="?l=en">EN</a> · <a href="?l=es">ES</a></div></header>
+<p data-t="intro"></p>
+<nav role="tablist"><button role="tab" id="t0" aria-controls="s0" data-t="aba0"></button><button role="tab" id="t1" aria-controls="s1" data-t="aba1"></button><button role="tab" id="t2" aria-controls="s2" data-t="aba2"></button><button role="tab" id="t3" aria-controls="s3" data-t="aba3"></button></nav>
+<section id="s0" role="tabpanel" aria-labelledby="t0"><h2 data-t="h0"></h2><p data-t="p0"></p><div id="etapas"></div><p id="aviso" role="status" aria-live="polite" class="ok"></p></section>
+<section id="s1" role="tabpanel" aria-labelledby="t1" hidden><h2 data-t="h1"></h2><p data-t="p1"></p>
+<label for="d1" data-t="ldos"></label><textarea id="d1" spellcheck="false"></textarea><input type="file" id="f1" accept=".md,.txt" hidden>
+<div class="acoes"><button class="go" id="b1" data-t="conferir"></button><button data-abre="f1" data-t="arquivo"></button><button data-ex="dossie" data-t="exemplo"></button></div><div class="saida" id="r1" aria-live="polite"></div></section>
+<section id="s2" role="tabpanel" aria-labelledby="t2" hidden><h2 data-t="h2"></h2><p data-t="p2"></p>
+<label for="p2" data-t="lpec"></label><textarea id="p2" spellcheck="false"></textarea>
+<div class="acoes"><button class="go" id="b2" data-t="conferir"></button><button data-ex="pecas" data-t="exemplo"></button></div><div class="saida" id="r2" aria-live="polite"></div></section>
+<section id="s3" role="tabpanel" aria-labelledby="t3" hidden><h2 data-t="h3"></h2><p data-t="p3"></p>
+<label for="h3" data-t="lhor"></label><textarea id="h3" spellcheck="false"></textarea>
+<div class="acoes"><button class="go" id="b3" data-t="comparar"></button><button data-ex="horas" data-t="exemplo"></button></div><div class="saida" id="r3" aria-live="polite"></div></section>
+</main>
+<script src="regras.js"></script><script src="textos.js"></script><script src="kit.js"></script><script src="tela.js"></script>
+</body></html>

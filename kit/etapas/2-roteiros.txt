@@ -1,0 +1,12 @@
+ETAPA 2: roteiros. Use o dossiê deste projeto.
+
+Linhas aprovadas da pauta: [cole aqui as linhas]
+
+Escreva um roteiro por linha:
+- reel: a fala inteira, de 20 a 40 segundos, com a indicação do que aparece na tela entre parênteses. A primeira frase é o gancho.
+- carrossel: de 5 a 8 telas. Tela 1 é a capa, com até 8 palavras. Uma ideia por tela.
+- stories: de 3 a 5 telas, com uma interação (enquete, pergunta ou caixinha).
+
+Feche cada peça com um convite só. Use o formato "### PEÇA 1 · reel · título curto".
+
+O roteiro está pronto quando dá para gravar ou montar sem perguntar mais nada, e quem conhece o cliente diria "isso é ele falando".

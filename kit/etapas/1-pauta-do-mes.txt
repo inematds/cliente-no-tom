@@ -1,0 +1,14 @@
+ETAPA 1: pauta do mês. Use o dossiê deste projeto.
+
+Mês: [mês e ano]
+Objetivo do mês (um só, com número se houver): [ex.: encher as encomendas de Natal até o dia 20]
+Quantas peças: [ex.: 4 reels, 4 carrosséis, 8 stories]
+Datas e novidades: [o que acontece neste mês]
+O que já saiu no mês passado: [temas, para não repetir]
+
+Entregue:
+1. A linha editorial do mês: de 2 a 4 temas, uma linha cada, dizendo como cada um ajuda no objetivo.
+2. Uma tabela com: nº | data | formato | tema | gancho (a primeira frase, na voz do cliente) | o que a pessoa faz depois de ver | regra do dossiê que pede atenção.
+3. "Falta confirmar": o que você precisa que a gente pergunte ao cliente antes de escrever.
+
+A pauta está pronta quando cada linha serve ao objetivo, nenhum gancho se repete e nenhum tema quebra uma regra.

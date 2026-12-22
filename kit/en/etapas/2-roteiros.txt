@@ -1,0 +1,12 @@
+STEP 2: scripts. Use this project's client file.
+
+Approved rows from the monthly plan: [paste the rows here]
+
+Write one script in English per row:
+- reel: the full spoken script, 20 to 40 seconds long, with what appears on screen in parentheses. The first sentence is the hook.
+- carousel: 5 to 8 slides. Slide 1 is the cover, with up to 8 words. One idea per slide.
+- stories: 3 to 5 frames, with one interactive element (poll, question or question box).
+
+End each piece with a single call to action. Use the format "### PIECE 1 · reel · short title".
+
+The script is ready when it can be recorded or assembled without any further questions, and someone who knows the client would say "that sounds just like them".

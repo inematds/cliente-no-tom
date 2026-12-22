@@ -1,0 +1,7 @@
+ETAPA 3: legendas. Use o dossiê deste projeto.
+
+Roteiros prontos: [cole aqui]
+
+Escreva uma legenda para cada roteiro. Ela completa o que a peça mostrou, em vez de repetir. A primeira linha precisa funcionar sozinha, porque é a única que aparece antes do "mais". Respeite o limite de caracteres e de hashtags da seção 7.
+
+Use o formato "### PEÇA 1 · legenda · título curto", com o mesmo número do roteiro.

@@ -1,0 +1,13 @@
+Arma la ficha de este cliente en español de América Latina, usando el formato del archivo adjunto ficha-modelo.md. Voy a pegar abajo lo que tenemos del cliente: conversaciones, brief, publicaciones anteriores y notas de reuniones.
+
+Cómo hacerlo:
+- Completa las 11 secciones sin cambiar su numeración.
+- Identifica su voz a partir de sus frases reales. Copia las frases entre comillas, sin mejorarlas.
+- Convierte cada «me gusta esto» y «no quiero aquello» en una regla numerada en la sección 5.
+- En la sección 8 incluye solo lo que aparece por escrito en el material. Deja fuera lo que hayas deducido.
+- Cuando el material no dé una respuesta, deja los corchetes: [pregúntale al cliente: …].
+
+Al final, haz una lista de las preguntas que quedan por hacerle al cliente, de la más importante a la menos importante, con un máximo de 10.
+
+MATERIAL:
+[pega aquí]

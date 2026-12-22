@@ -1,0 +1,12 @@
+ETAPA 2: guiones. Usa la ficha de este proyecto.
+
+Líneas aprobadas de la pauta: [pega aquí las líneas]
+
+Escribe un guion en español de América Latina, con tuteo, por cada línea:
+- reel: el texto completo que se va a decir, de 20 a 40 segundos, con la indicación de lo que aparece en pantalla entre paréntesis. La primera frase es el gancho.
+- carrusel: de 5 a 8 pantallas. La pantalla 1 es la portada, con un máximo de 8 palabras. Una idea por pantalla.
+- stories: de 3 a 5 pantallas, con una interacción (encuesta, pregunta o caja de preguntas).
+
+Cierra cada pieza con una sola invitación. Usa el formato "### PIEZA 1 · reel · título corto".
+
+El guion está listo cuando se puede grabar o montar sin preguntar nada más, y quien conoce al cliente diría "así habla él".
