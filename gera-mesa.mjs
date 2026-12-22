@@ -8,7 +8,7 @@ for (const [l, k, e] of [['pt', 'kit', 'exemplos/padaria'], ['en', 'kit/en', 'ex
   if (!fs.existsSync(path.join(R, k, 'dossie-modelo.md')) || !fs.existsSync(path.join(R, e, 'dossie.md'))) continue;
   KIT[l] = { instrucoes: le(k + '/instrucoes-do-projeto.txt'), modelo: le(k + '/dossie-modelo.md'),
     etapas: fs.readdirSync(path.join(R, k, 'etapas')).sort().map(f => le(`${k}/etapas/${f}`)) };
-  EXEMPLOS[l] = { dossie: le(e + '/dossie.md'), pecas: le(e + '/pecas-com-defeito.md'), horas: le('exemplos/horas-exemplo.csv') };
+  EXEMPLOS[l] = { dossie: le(e + '/dossie.md'), pecas: le(e + '/pecas-com-defeito.md'), horas: le(`exemplos/horas-exemplo${l === 'pt' ? '' : '.' + l}.csv`) };
 }
 const js = `/* Gerado por gera-mesa.mjs. Não edite à mão. */\nconst KIT = ${JSON.stringify(KIT, null, 1)};\nconst EXEMPLOS = ${JSON.stringify(EXEMPLOS, null, 1)};\n`;
 const alvo = path.join(R, 'kit/mesa/kit.js');

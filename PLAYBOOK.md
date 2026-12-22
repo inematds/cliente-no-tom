@@ -67,7 +67,7 @@ Uma conversa nova por etapa, de 1 a 4. Salve cada resultado na pasta do mês. O 
 
 Conversa nova com `5-revisao.txt` e todas as peças. Depois, as mesmas peças na aba Peças.
 
-**Conferir:** a tabela tem uma linha para cada peça. Conserte o que caiu em REJEITAR e REVISAR, revise de novo só o que mudou e leia tudo antes de enviar.
+**Conferir:** toda peça aparece na tabela, com pelo menos uma linha. Conserte o que caiu em REJEITAR e REVISAR, revise de novo só o que mudou e leia tudo antes de enviar.
 
 ### Passo 7: guardar o ajuste · 🧠 você
 

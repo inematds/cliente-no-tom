@@ -28,7 +28,7 @@ Who does the work? 🧠 You, with Claude by your side · ⚙️ The team desk, i
 
 | # | Step | What to use | Who |
 |---|---|---|---|
-| 1 | Log one month of hours using your current workflow | [`kit/horas.csv`](kit/horas.csv) | 🧠 |
+| 1 | Log one month of hours using your current workflow | [`kit/en/horas.csv`](kit/en/horas.csv) | 🧠 |
 | 2 | Put together a client file | [`0-montar-o-dossie.txt`](kit/en/etapas/0-montar-o-dossie.txt) + [`dossie-modelo.md`](kit/en/dossie-modelo.md) | 🧠 |
 | 3 | Check that the client file is complete | team desk, Client File tab | ⚙️ |
 | 4 | Create a dedicated Claude project for the client with the instructions and client file | [`instrucoes-do-projeto.txt`](kit/en/instrucoes-do-projeto.txt) | 🧠 |
@@ -73,7 +73,7 @@ node --test tests/*.test.js
 node gera-mesa.mjs --confere
 ```
 
-The UI test requires Playwright. Run `PLAYWRIGHT=<pasta do playwright> node tests/tela.mjs`.
+The UI test requires Playwright. Run `PLAYWRIGHT=<path to Playwright> node tests/tela.mjs`.
 
 ### What the team desk doesn’t check
 

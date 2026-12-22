@@ -25,7 +25,7 @@ material del cliente ─▶ ficha ─▶ proyecto en Claude ─▶ plan de conte
 Agência/
 ├── kit/                    los textos, iguales para todos los clientes
 ├── padaria/
-│   ├── dossie.md           la ficha oficial, de la que se hace una copia para el proyecto
+│   ├── ficha.md           la ficha oficial, de la que se hace una copia para el proyecto
 │   ├── historico/          fichas anteriores, con la fecha en el nombre
 │   └── 2027-01/            plan de contenidos, piezas y respuesta del cliente
 ├── advogada/
@@ -53,7 +53,7 @@ Abre una conversación nueva, adjunta `kit/es/dossie-modelo.md`, pega el texto d
 
 ### Paso 4: crear el proyecto del cliente · 🧠 tú
 
-En Claude, crea un proyecto con el nombre del cliente. Pega el contenido de `kit/es/instrucoes-do-projeto.txt` en las instrucciones del proyecto y agrega `dossie.md` a sus archivos.
+En Claude, crea un proyecto con el nombre del cliente. Pega el contenido de `kit/es/instrucoes-do-projeto.txt` en las instrucciones del proyecto y agrega `ficha.md` a sus archivos.
 
 **Verifica:** en una conversación del proyecto, pregunta «¿Cuáles son las reglas R1 y R2 y cuáles son las palabras prohibidas?». La respuesta debe coincidir con el archivo.
 
@@ -67,11 +67,11 @@ Abre una conversación nueva por etapa, de la 1 a la 4. Guarda cada resultado en
 
 Abre una conversación nueva con `5-revisao.txt` y todas las piezas. Después, pega esas mismas piezas en la pestaña Piezas.
 
-**Verifica:** la tabla tiene una fila por pieza. Corrige las piezas marcadas como RECHAZAR o REVISAR, vuelve a revisar solo lo que cambió y lee todo antes de enviarlo.
+**Verifica:** cada pieza aparece en la tabla, con al menos una fila. Corrige las piezas marcadas como RECHAZAR o REVISAR, vuelve a revisar solo lo que cambió y lee todo antes de enviarlo.
 
 ### Paso 7: guardar el ajuste · 🧠 tú
 
-Pega la respuesta del cliente en `6-ajuste-do-cliente.txt`. Copia la ficha actual a `historico/`, agrega las líneas nuevas a `dossie.md` y reemplaza el archivo del proyecto. Quita el anterior antes de agregar el nuevo.
+Pega la respuesta del cliente en `6-ajuste-do-cliente.txt`. Copia la ficha actual a `historico/`, agrega las líneas nuevas a `ficha.md` y reemplaza el archivo del proyecto. Quita el anterior antes de agregar el nuevo.
 
 **Verifica:** repite la pregunta del paso 4 para comprobar que Claude incluye la nueva regla. Después, pídele un texto para redes y comprueba que la cumpla.
 

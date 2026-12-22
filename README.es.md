@@ -28,7 +28,7 @@ Mesa del equipo, con un botón para copiar cada texto, en **https://inematds.git
 
 | # | Paso | Qué usar | Quién |
 |---|---|---|---|
-| 1 | Registrar las horas de un mes con tu forma de trabajo actual | [`kit/horas.csv`](kit/horas.csv) | 🧠 |
+| 1 | Registrar las horas de un mes con tu forma de trabajo actual | [`kit/es/horas.csv`](kit/es/horas.csv) | 🧠 |
 | 2 | Preparar la ficha de un cliente | [`0-montar-o-dossie.txt`](kit/es/etapas/0-montar-o-dossie.txt) + [`dossie-modelo.md`](kit/es/dossie-modelo.md) | 🧠 |
 | 3 | Verificar que la ficha esté completa | mesa, pestaña Ficha | ⚙️ |
 | 4 | Crear un proyecto en Claude solo para ese cliente, con las instrucciones y la ficha | [`instrucoes-do-projeto.txt`](kit/es/instrucoes-do-projeto.txt) | 🧠 |
@@ -73,7 +73,7 @@ node --test tests/*.test.js
 node gera-mesa.mjs --confere
 ```
 
-La prueba de la interfaz requiere Playwright. Ejecuta `PLAYWRIGHT=<pasta do playwright> node tests/tela.mjs`.
+La prueba de la interfaz requiere Playwright. Ejecuta `PLAYWRIGHT=<carpeta de Playwright> node tests/tela.mjs`.
 
 ### Qué no verifica la mesa
 

@@ -27,7 +27,7 @@ client material ─▶ client file ─▶ Claude project ─▶ monthly plan ─
 Agência/
 ├── kit/                    the same templates for every client
 ├── padaria/
-│   ├── dossie.md           the master copy; the project uses a copy of this file
+│   ├── client-file.md           the master copy; the project uses a copy of this file
 │   ├── historico/          older client files, with the date in the filename
 │   └── 2027-01/            monthly plan, pieces, and client feedback
 ├── advogada/
@@ -55,7 +55,7 @@ Start a new conversation. Attach [`kit/en/dossie-modelo.md`](kit/en/dossie-model
 
 ### Step 4: Create the client’s project · 🧠 you
 
-In Claude, create a project named after the client. Paste [`kit/en/instrucoes-do-projeto.txt`](kit/en/instrucoes-do-projeto.txt) into the project instructions and add `dossie.md` to the project files.
+In Claude, create a project named after the client. Paste [`kit/en/instrucoes-do-projeto.txt`](kit/en/instrucoes-do-projeto.txt) into the project instructions and add `client-file.md` to the project files.
 
 **Check:** In a project conversation, ask “What are rules R1 and R2, and which words are banned?” The answer must match the file.
 
@@ -69,11 +69,11 @@ Start a new conversation for each step from 1 to 4 in [`kit/en/etapas`](kit/en/e
 
 Start a new conversation with `5-revisao.txt` and all the pieces. Then paste those same pieces into the Pieces tab. The [team worksheet](kit/en/folha-da-equipe.md) is also available.
 
-**Check:** The table has one row per piece. Fix anything marked REJECT or REVISE, review only the pieces you changed, and read everything before sending it.
+**Check:** Every piece appears in the table, with at least one row. Fix anything marked REJECT or REVISE, review only the pieces you changed, and read everything before sending it.
 
 ### Step 7: Save the adjustment · 🧠 you
 
-Paste the client’s feedback into `6-ajuste-do-cliente.txt`. Copy the current client file to `historico/`, add the new lines to `dossie.md`, and replace the file in the project. Remove the old file before uploading the new one.
+Paste the client’s feedback into `6-ajuste-do-cliente.txt`. Copy the current client file to `historico/`, add the new lines to `client-file.md`, and replace the file in the project. Remove the old file before uploading the new one.
 
 **Check:** Repeat the question from step 4 using the new rule. Then ask for a caption and check whether it follows the rule.
 

@@ -1,4 +1,4 @@
-const L = (l => TXT[l] ? l : 'pt')(new URLSearchParams(location.search).get('l') || 'pt'), T = TXT[L], $ = i => document.getElementById(i);
+const L = (l => TXT[l] ? l : 'pt')(new URLSearchParams(location.search).get('l') || (navigator.language || 'pt').slice(0, 2)), T = TXT[L], $ = i => document.getElementById(i);
 document.documentElement.lang = L === 'pt' ? 'pt-BR' : L; document.title = T.titulo + ' · Cliente no Tom';
 document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t]; });
 const põe = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -28,7 +28,7 @@ $('f1').onchange = async e => { const f = e.target.files[0]; if (f) $('d1').valu
 document.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => { const x = EXEMPLOS[L] || EXEMPLOS.pt, q = b.dataset.ex; if (q !== 'horas') $('d1').value = x.dossie; if (q === 'pecas') $('p2').value = x.pecas; if (q === 'horas') $('h3').value = x.horas; $({ dossie: 'b1', pecas: 'b2', horas: 'b3' }[q]).click(); }; });
 const K = KIT[L] || KIT.pt, textos = [K.modelo, K.etapas[0], K.instrucoes, ...K.etapas.slice(1)];
 const baixa = (nome, txt) => { const a = el('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
-$('planilha').onclick = () => baixa('horas.csv', EXEMPLOS.pt.horas.split('\n')[0] + '\n');
+$('planilha').onclick = () => baixa('horas.csv', (EXEMPLOS[L] || EXEMPLOS.pt).horas.split('\n')[0] + '\n');
 textos.forEach((txt, i) => {
   if (i === 0 || i === 3) $('etapas').append(el('h3', T.grupos[i ? 1 : 0]));
   const [nome, para] = T.passos[i], d = el('div', null, 'item'), l = el('div', null, 'linha'), e = el('div'), b = el('button', T.copiar, 'go');

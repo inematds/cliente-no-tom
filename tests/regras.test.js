@@ -64,3 +64,12 @@ test('horas: mudar a mistura de clientes não vira economia', () => {
 });
 test('horas: duas linhas da mesma etapa e cliente se somam', () =>
   ok.equal(R.comparaHoras('2026-11,A,x,1,2\n2026-11,A,x,1,2\n2026-12,A,x,1,4').poupadas, 1));
+test('milhar não vira centavo: R$ 31, R$ 31,00 e R$ 31.000', () => {
+  const com = v => PAD.replace('## 9.', `- Preço: ${v}\n\n## 9.`);
+  ok.deepEqual(um(com('R$ 31.000'), 'por R$ 31'), ['numero']); ok.deepEqual(um(com('R$ 31'), 'por R$ 31.000'), ['numero']);
+  ok.deepEqual(um(com('R$ 31'), 'por R$ 31,00'), []); ok.deepEqual(um(com('R$ 31.000,00'), 'por R$ 31000'), []); ok.deepEqual(um(com('R$ 12,90'), 'por R$ 12,90'), []);
+});
+test('"nenhuma ainda" não é palavra proibida', () => ok.deepEqual(R.leDossie('## 6. Palavras\n- nenhuma ainda').proibidas, []));
+test('exemplo de horas nas três línguas dá a mesma conta', () => {
+  for (const f of ['horas-exemplo.csv', 'horas-exemplo.en.csv', 'horas-exemplo.es.csv']) { const r = R.comparaHoras(le('exemplos/' + f)); ok.equal(r.erros.length, 0); ok.equal(r.poupadas.toFixed(1), '10.3'); }
+});

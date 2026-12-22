@@ -23,6 +23,7 @@ Três clientes fictícios de vozes opostas: padaria, advogada e oficina de motos
 - Uma marca com muita história, ironia ou humor próprio pode não caber em cinco exemplos.
 - Não medimos horas de uma agência de verdade.
 - Não testamos dentro do site do Claude.
+- Os números são da versão em português. Em inglês e em espanhol só rodamos a etapa de revisão uma vez, com as três peças de exemplo da padaria: os três vereditos saíram certos nas duas línguas.
 
 ## Repetir
 
