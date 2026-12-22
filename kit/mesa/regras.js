@@ -35,7 +35,7 @@
       if (m) limites[tipo(m[1])] = +m[2];
     }
     return {
-      secoes: s, limites, proibidas: itens(s[6]).filter(p => !vagos(p).length && !/^(nenhuma|none|ninguna)\b/i.test(p)).map(p => p.replace(/^["“'`*]+|["”'`*.;]+$/g, '').trim()).filter(Boolean),
+      secoes: s, limites, proibidas: itens(s[6]).filter(p => !vagos(p).length && !/^(nenhuma ainda|none yet|ninguna por ahora)[."”]*$/i.test(p)).map(p => p.replace(/^["“'`*]+|["”'`*.;]+$/g, '').trim()).filter(Boolean),
       regras: itens(s[5]).map(i => (i.match(/^\[(R\d+)\]/) || [])[1]).filter(Boolean),
       dados: (s[1] || '') + (s[8] || ''),
     };
@@ -75,8 +75,8 @@
 
   const UNIDADES = [['hora', /^(h|horas?|hours?)$/], ['min', /^min(utos?|utes?)?$/], ['dia', /^(dias?|days?)$/], ['ano', /^(anos?|years?)$/], ['mil', /^mil$/], ['cliente', /^(clientes?|customers?)$/]];
   /* "R$ 31" -> "$31"; "31 anos" -> "31ano". R$ 31 e 31 anos são fatos diferentes. */
-  // 31,00 = 31; 31.000 = 31000 (ponto ou vírgula seguido de 3 dígitos é milhar)
-  const numero = n => n.replace(/[.,]00$/, '').replace(/[.,](?=\d{3}(\D|$))/g, '');
+  // Só 31,00 = 31. Outra diferença de ponto ou vírgula muda de sentido conforme o país: na dúvida, avisa.
+  const numero = n => n.replace(/[.,]00$/, '');
   function fatos(texto) {
     const m = new Map(), re = /(R\$|US\$|\$|€)\s*(\d+(?:[.,]\d+)*)|(\d+(?:[.,]\d+)*)\s*(%|(?:horas?|hours?|h|minutos?|minutes?|min|dias?|d[ií]as?|days?|anos?|años?|years?|mil|clientes?|customers?)(?![\p{L}]))/giu;
     for (const x of texto.matchAll(re)) {
