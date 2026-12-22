@@ -13,7 +13,7 @@ Três clientes fictícios de vozes opostas: padaria, advogada e oficina de motos
 
 ## O que quebrou no caminho e mudou o kit
 
-- **A IA não sabe contar caracteres.** Na primeira rodada, 7 de 36 legendas e os 3 anúncios passaram do limite, e a revisão não percebeu o excesso dos anúncios. Duas correções: as instruções pedem 80% do limite, e quem conta é a mesa da equipe, que é um programa.
+- **A IA não sabe contar caracteres.** Na primeira rodada, 7 de 36 legendas e os 3 anúncios passaram do limite, e a revisão não percebeu o excesso dos anúncios. Os dados brutos dessa primeira rodada não foram guardados; ficou só a contagem. Duas correções: as instruções pedem 80% do limite, e quem conta é a mesa da equipe, que é um programa.
 - **Fato da seção 1 tratado como não confirmado.** O dossiê dizia "dois mecânicos" na seção 1, e a revisão rejeitou o texto porque só aceitava a seção 8. Agora valem as duas.
 - **Peça sem linha na tabela.** Uma vez a revisão comentou uma legenda dentro da linha de outra. A etapa 5 agora exige uma linha por peça, e a folha da equipe manda conferir.
 

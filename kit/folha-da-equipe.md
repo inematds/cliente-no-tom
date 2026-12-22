@@ -11,6 +11,8 @@ Uma página para quem vai rodar o mês de um cliente. Cada etapa é uma **conver
 | 5 | Revisão | `5-revisao.txt` + todas as peças | APROVAR, REVISAR ou REJEITAR | toda peça tem linha na tabela? aba Peças da mesa + leitura de gente |
 | 6 | Ajuste | `6-ajuste-do-cliente.txt` + a resposta dele | peça corrigida + linhas do dossiê | o dossiê novo está no projeto? |
 
+No guia, o dossiê conta como etapa 1, e por isso a pauta aparece lá como etapa 2. Aqui valem os números dos arquivos.
+
 ## Três regras da casa
 
 1. **Revisão é sempre em conversa nova.** Quem acabou de escrever defende o próprio texto, e isso vale para a IA.
