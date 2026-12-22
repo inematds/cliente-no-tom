@@ -37,7 +37,7 @@ Agência/
 
 ### Passo 1: anotar as horas antes · 🧠 você
 
-Escolha dois ou três clientes. Durante um mês, cada pessoa anota mês, cliente, etapa, horas e quantas peças saíram. Use sempre os mesmos nomes de etapa.
+Escolha dois ou três clientes. Durante um mês, cada pessoa anota mês, cliente, etapa, horas e quantas peças saíram. Duas pessoas na mesma etapa viram uma linha, com as horas somadas. Use sempre os mesmos nomes de etapa.
 
 **Conferir:** cole na [mesa](https://inematds.github.io/cliente-no-tom/kit/mesa/), aba Horas. Com um mês só, ela responde que precisa de dois. Nenhuma linha pode aparecer como não entendida.
 

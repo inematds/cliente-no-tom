@@ -54,3 +54,13 @@ test('palavra proibida entre aspas e item com [A1]', () => {
   ok.deepEqual(um(PAD.replace('- gourmet', '- "gourmet"'), 'pão gourmet'), ['proibida']);
   ok.deepEqual(R.confereDossie(PAD.replace('- A1:', '- [A1]')), []);
 });
+test('número certo com unidade errada é apontado (R$ 31 x 31 anos)', () => {
+  ok.deepEqual(um(PAD, 'Bolo por R$ 31.'), ['numero']); ok.deepEqual(um(PAD, 'Há 31 anos na mesma esquina'), []);
+  ok.deepEqual(um(PAD, 'Desconto de 20%'), ['numero']); ok.deepEqual(um(PAD, 'às 16 horas'), []);
+});
+test('horas: mudar a mistura de clientes não vira economia', () => {
+  const r = R.comparaHoras('2026-11,A,x,10,10\n2026-11,B,x,1,5\n2026-12,A,x,5,5\n2026-12,B,x,2,10');
+  ok.ok(Math.abs(r.poupadas) < 1e-9); ok.ok(Math.abs(r.etapas[0].antes - r.etapas[0].depois) < 1e-9);
+});
+test('horas: duas linhas da mesma etapa e cliente se somam', () =>
+  ok.equal(R.comparaHoras('2026-11,A,x,1,2\n2026-11,A,x,1,2\n2026-12,A,x,1,4').poupadas, 1));

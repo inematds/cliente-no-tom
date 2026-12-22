@@ -6,7 +6,8 @@ const nav = await chromium.launch(process.env.CHROMIUM ? { executablePath: proce
 await Promise.all(['pt', 'en', 'es'].map(async l => {
   const p = await nav.newPage({ viewport: { width: 360, height: 800 } }), erros = []; p.on('pageerror', e => erros.push(e.message));
   await p.goto(url + '?l=' + l);
-  assert.equal(await p.locator('#etapas .item').count(), 9); await p.locator('#etapas button').nth(3).click(); assert.ok((await p.locator('#aviso').innerText()).length > 8);
+  assert.equal(await p.locator('#etapas .item').count(), 9); await p.locator('#etapas button').nth(4).click(); await p.waitForFunction(() => document.getElementById('aviso').textContent.length > 8, null, { timeout: 5000 });
+  const [baixado] = await Promise.all([p.waitForEvent('download'), p.locator('#etapas button').first().click()]); assert.match(baixado.suggestedFilename(), /\.md$/);
   if (process.env.PRINT) await p.screenshot({ path: `${process.env.PRINT}/mesa-${l}.png`, fullPage: true });
   for (const [n, q] of [[1, 'dossie'], [2, 'pecas'], [3, 'horas']]) { await p.click('#t' + n); await p.click(`[data-ex=${q}]`); }
   assert.equal(await p.locator('#r1 .ok').count(), 1, l + ' dossiê');

@@ -73,10 +73,20 @@
     return p;
   }
 
+  const UNIDADES = [['hora', /^(h|horas?|hours?)$/], ['min', /^min(utos?|utes?)?$/], ['dia', /^(dias?|days?)$/], ['ano', /^(anos?|years?)$/], ['mil', /^mil$/], ['cliente', /^(clientes?|customers?)$/]];
+  /* "R$ 31" -> "$31"; "31 anos" -> "31ano". R$ 31 e 31 anos são fatos diferentes. */
+  function fatos(texto) {
+    const m = new Map(), re = /(R\$|US\$|\$|€)\s*(\d+(?:[.,]\d+)*)|(\d+(?:[.,]\d+)*)\s*(%|(?:horas?|hours?|h|minutos?|minutes?|min|dias?|d[ií]as?|days?|anos?|años?|years?|mil|clientes?|customers?)(?![\p{L}]))/giu;
+    for (const x of texto.matchAll(re)) {
+      if (x[1]) { m.set(x[1].toUpperCase() + x[2].replace(/[.,]0+$/, ''), x[0].trim()); continue; }
+      const u = semAcento(x[4]), n = (UNIDADES.find(([, r]) => r.test(u)) || [u])[0];
+      m.set(x[3] + n, x[0].trim());
+    }
+    return m;
+  }
   const escapa = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function conferePecas(dossie, texto) {
-    const d = leDossie(dossie), dados = semAcento(d.dados);
-    const numerosDados = new Set(dados.match(/\d+(?:[.,]\d+)*/g) || []);
+    const d = leDossie(dossie), confirmados = fatos(d.dados);
     return lePecas(texto).map(p => {
       const a = [], t = semAcento(p.titulo + '\n' + p.texto);
       for (const w of d.proibidas) {
@@ -91,9 +101,8 @@
       const tags = (p.texto.match(/(^|\s)#[\p{L}\d_]+/gu) || []).length;
       if (d.limites.hashtags !== undefined && tags > d.limites.hashtags) a.push({ codigo: 'hashtags', total: tags, max: d.limites.hashtags });
       for (const v of vagos(p.texto).filter(x => /^\[(CONFIRMAR|CONFIRM)/i.test(x))) a.push({ codigo: 'confirmar', trecho: v });
-      // Número com cara de fato (preço, %, prazo, quantidade) que não está nas seções 1 e 8: só avisa
-      const fatos = p.texto.match(/(?:R\$|US\$|\$|€)\s*\d+(?:[.,]\d+)*|\d+(?:[.,]\d+)*\s*(?:%|h\b|horas?\b|min(?:utos?)?\b|dias?\b|days?\b|hours?\b|anos?\b|años?\b|years?\b|mil\b|clientes?\b|customers?\b)/gi) || [];
-      for (const f of new Set(fatos)) if (!numerosDados.has(f.match(/\d+(?:[.,]\d+)*/)[0])) a.push({ codigo: 'numero', trecho: f.trim() });
+      // Número com unidade ou moeda que não está, com a mesma unidade, nas seções 1 e 8: só avisa
+      for (const [f, trecho] of fatos(p.texto)) if (!confirmados.has(f)) a.push({ codigo: 'numero', trecho });
       return { ...p, tamanho: tam, achados: a };
     });
   }
@@ -120,16 +129,16 @@
     const de = m => dados.filter(d => d.mes === m), ka = new Set(de(a).map(chave)), kb = new Set(de(b).map(chave));
     const comuns = new Set([...ka].filter(k => kb.has(k)));
     const fora = new Set([...ka, ...kb].filter(k => !comuns.has(k))).size;
-    const soma = (m, e) => {
-      const l = de(m).filter(d => comuns.has(chave(d)) && d.etapa === e);
-      const h = l.reduce((s, d) => s + d.horas, 0), p = l.reduce((s, d) => s + d.pecas, 0);
-      return { horas: h, pecas: p, min: p ? h * 60 / p : 0 };
-    };
-    const etapas = [...new Set(dados.filter(d => comuns.has(chave(d))).map(d => d.etapa))].map(e => {
-      const x = soma(a, e), y = soma(b, e);
-      // horas poupadas = o que o volume do último mês teria custado no ritmo antigo, menos o que custou
-      return { etapa: e, antes: x.min, depois: y.min, horasDepois: y.horas, poupadas: x.min * y.pecas / 60 - y.horas };
-    }).sort((p, q) => q.horasDepois - p.horasDepois);
+    const soma = (m, k) => de(m).filter(d => chave(d) === k).reduce((s, d) => ({ h: s.h + d.horas, p: s.p + d.pecas }), { h: 0, p: 0 });
+    // Cada cliente é comparado só com ele mesmo. "esperado" = o volume de agora no ritmo antigo DELE.
+    const por = {};
+    for (const k of comuns) {
+      const x = soma(a, k), y = soma(b, k), e = k.split('\u0000')[1], r = por[e] ||= { esperado: 0, horas: 0, pecas: 0 };
+      r.esperado += x.h / x.p * y.p; r.horas += y.h; r.pecas += y.p;
+    }
+    const etapas = Object.entries(por).map(([e, r]) => ({
+      etapa: e, antes: r.esperado * 60 / r.pecas, depois: r.horas * 60 / r.pecas, horasDepois: r.horas, poupadas: r.esperado - r.horas,
+    })).sort((p, q) => q.horasDepois - p.horasDepois);
     return { erros, meses: [a, b], etapas, fora, poupadas: etapas.reduce((s, e) => s + e.poupadas, 0) };
   }
   return { leDossie, confereDossie, lePecas, conferePecas, leHoras, comparaHoras, tipo };

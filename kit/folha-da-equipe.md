@@ -19,4 +19,4 @@ Uma página para quem vai rodar o mês de um cliente. Cada etapa é uma **conver
 
 ## Anote as horas
 
-Abra `horas.csv` na planilha que a equipe já usa. Uma linha por etapa: mês, cliente, etapa, horas, quantas peças saíram. Comece **um mês antes** de usar o kit, ou refaça de memória o último mês e marque como estimativa. Depois cole na aba Horas da mesa: ele compara horas **por peça**, porque um mês com mais peças gasta mais horas mesmo indo melhor.
+Abra `horas.csv` na planilha que a equipe já usa. Uma linha por etapa: mês, cliente, etapa, horas, quantas peças saíram. Duas pessoas na mesma etapa: some as horas numa linha só, para não contar a peça duas vezes. Comece **um mês antes** de usar o kit, ou refaça de memória o último mês e marque como estimativa. Depois cole na aba Horas da mesa: ela compara cada cliente com ele mesmo, em horas **por peça**, porque um mês com mais peças gasta mais horas mesmo indo melhor.

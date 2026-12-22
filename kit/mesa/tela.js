@@ -27,7 +27,10 @@ document.querySelectorAll('[data-abre]').forEach(b => { b.onclick = () => $(b.da
 $('f1').onchange = async e => { const f = e.target.files[0]; if (f) $('d1').value = await f.text(); e.target.value = ''; };
 document.querySelectorAll('[data-ex]').forEach(b => { b.onclick = () => { const x = EXEMPLOS[L] || EXEMPLOS.pt, q = b.dataset.ex; if (q !== 'horas') $('d1').value = x.dossie; if (q === 'pecas') $('p2').value = x.pecas; if (q === 'horas') $('h3').value = x.horas; $({ dossie: 'b1', pecas: 'b2', horas: 'b3' }[q]).click(); }; });
 const K = KIT[L] || KIT.pt, textos = [K.modelo, K.etapas[0], K.instrucoes, ...K.etapas.slice(1)];
+const baixa = (nome, txt) => { const a = el('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+$('planilha').onclick = () => baixa('horas.csv', EXEMPLOS.pt.horas.split('\n')[0] + '\n');
 textos.forEach((txt, i) => {
+  if (i === 0 || i === 3) $('etapas').append(el('h3', T.grupos[i ? 1 : 0]));
   const [nome, para] = T.passos[i], d = el('div', null, 'item'), l = el('div', null, 'linha'), e = el('div'), b = el('button', T.copiar, 'go');
   e.style.flex = '1 1 260px'; e.append(el('b', nome), el('p', para)); b.setAttribute('aria-label', T.copiar + ' ' + nome);
   const v = el('details'); v.append(el('summary', T.ver), el('pre', txt));
@@ -36,6 +39,7 @@ textos.forEach((txt, i) => {
     catch { const a = el('textarea', txt); document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); } // arquivo aberto do disco
     $('aviso').textContent = T.copiado + nome; b.textContent = '✓'; setTimeout(() => { b.textContent = T.copiar; }, 1500);
   };
-  l.append(e, b); d.append(l, v); $('etapas').append(d);
+  l.append(e); if (i === 0) { const x = el('button', T.baixar); x.onclick = () => baixa({ pt: 'dossie-modelo.md', en: 'client-file-template.md', es: 'ficha-modelo.md' }[L], txt); l.append(x); }
+  l.append(b); d.append(l, v); $('etapas').append(d);
 });
 aba(0);

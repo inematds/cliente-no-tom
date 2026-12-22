@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliente no Tom: contenido con IA para varios clientes, cada uno con su propia voz</title>
+<meta name="description" content="¿Atiendes a varios clientes y la IA escribe igual para todos? Un proceso en 6 pasos que toda la agencia puede usar en Claude para respetar la voz y las reglas de cada cliente.">
+<meta property="og:title" content="Cliente no Tom: cada cliente conserva su voz al crear contenido con IA">
+<meta property="og:description" content="Un proceso para crear contenido que todo el equipo de la agencia puede usar. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/cliente-no-tom/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/cliente-no-tom/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/cliente-no-tom/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/cliente-no-tom/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.questao .q-img{margin-top:20px;aspect-ratio:2/1}
+.questao a,.jl-txt a{color:var(--link)}
+.tag.ia{border-color:var(--sky)}
+.scan p{margin:0}.scan .nota{margin-top:12px;font:600 .88rem Inter,sans-serif;color:var(--txt)}
+.scan .ok{color:var(--ok)}.scan .no{color:var(--bad)}
+/* 1 vozes */
+.ct-voz .assunto{font-size:.92rem;margin-bottom:10px}
+.ct-voz .fala{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:10px 14px;margin-top:10px;background:var(--card);font-size:.92rem;transform:translateY(8px)}
+.ct-voz .fala.on{transform:none}.ct-voz .fala b{font:700 .85rem Sora,sans-serif}
+.ct-voz .f1{--c:#e5484d}.ct-voz .f2{--c:#3b82f6}.ct-voz .f3{--c:#22a55b}
+/* 2 revisão */
+.ct-rev .lin{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:.92rem}
+.ct-rev em{font:800 .92rem Sora,sans-serif;text-align:right}.ct-rev small{display:block;font:500 .78rem Inter,sans-serif;color:var(--txt);margin-top:3px}
+.ct-rev mark{background:none;color:inherit;text-decoration:underline wavy var(--bad) 1.5px;text-underline-offset:4px}
+/* 3 ajuste */
+.ct-aju .balao{border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 16px;background:var(--card);max-width:88%;font-size:.95rem}
+.ct-aju .seta{text-align:center;font-size:1.4rem;line-height:1.6;color:var(--mut)}
+.ct-aju .regra{border:2px solid #FACC15;border-radius:12px;padding:12px 16px;font-size:.92rem}.ct-aju .regra b{display:block;font:700 .85rem Sora,sans-serif;margin-bottom:3px}
+.ct-aju .placar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.ct-aju .placar b{display:block;font:800 1.5rem Sora,sans-serif}.ct-aju .placar span{font-size:.84rem;color:var(--mut)}.ct-aju .dep b{color:var(--ok)}
+/* 4 horas */
+.ct-hor .et{display:grid;grid-template-columns:78px 1fr 74px;column-gap:10px;row-gap:4px;align-items:center;margin:14px 0;font-size:.9rem}
+.ct-hor .et span,.ct-hor .et em{grid-row:1/3}.ct-hor .et em{grid-column:3;font:700 .9rem Sora,sans-serif;text-align:right}
+.ct-hor .et i{grid-column:2;display:block;height:13px;border-radius:5px;width:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .7s ease-out}
+.ct-hor .et.on i{transform:none}.ct-hor .a{background:var(--mut)}.ct-hor .b{background:#22a55b}.ct-hor .pior .b{background:#e5484d}
+@media(max-width:700px){.questao .q-img{aspect-ratio:3/2}.ct-rev .lin{grid-template-columns:1fr;gap:6px}.ct-rev em{text-align:left}}
+@media(prefers-reduced-motion:reduce){.scan i,.scan [data-at]{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎙️ Cliente no Tom</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">4 piezas</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Cliente no Tom</span> <span class="esp">Contenido con IA para agencias que atienden a varios clientes</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tienes varios clientes.</span> <span class="l">La IA escribe todo igual.</span> <span class="l">Dale a cada uno su voz.</span></span>
+</h1>
+<p class="lead">Cuando cada persona del equipo da instrucciones distintas, el texto suena genérico. El cliente lo devuelve y al mes siguiente vuelve a pedir el mismo cambio. Con Cliente no Tom, Claude revisa la voz y las reglas de cada cliente antes de escribir. Cada corrección se guarda para la siguiente entrega.</p>
+</div>
+<figure class="f2"><img alt="Banner de Cliente no Tom con tres cuadernos de distintos colores, cada uno con su micrófono" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=es" target="_blank" rel="noopener">Abrir la mesa del equipo</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Es gratis y solo tienes que pegar los textos en Claude, sin programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona con la cuenta gratuita de Claude, con hasta cinco clientes.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En nuestra prueba, la revisión rechazó 45 de 45 textos para redes en los que pusimos errores a propósito.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Mesa de una agencia con tres carpetas abiertas de distintos colores, una al lado de la otra" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">En una frase</p>
+<p class="frase"><strong>Con la IA, creas contenido para varios clientes y mantienes la voz de cada uno. Cualquiera del equipo puede seguir los mismos pasos.</strong> El kit gratuito incluye cuatro elementos:</p>
+<ul class="tres-j">
+<li>la ficha: un archivo por cliente con su voz, sus reglas y ejemplos. Claude lo lee antes de escribir;</li>
+<li>la revisión por separado: la IA aprueba, pide una revisión o rechaza el texto. También muestra la regla y el fragmento correspondiente;</li>
+<li>el ajuste que se convierte en regla: cada corrección del cliente se agrega a la ficha y se aplica en la próxima entrega;</li>
+<li>el registro de horas: cuánto tiempo llevaba crear cada pieza antes y cuánto lleva ahora.</li>
+</ul>
+<p class="mut">El kit también trae instrucciones listas para pedir propuestas de temas, guiones, textos para publicaciones y anuncios. Puedes usar el Claude que ya tienes en el navegador.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Dueña de una agencia pequeña en su oficina" class="quem-img" height="507" loading="lazy" src="../assets/quem-dona.jpg" width="760"/>
+<h3>Tienes una agencia pequeña</h3>
+<p>Atiendes a marcas personales y negocios del barrio al mismo tiempo. Revisas todo porque solo tú sabes qué le gusta a cada cliente.</p>
+<p class="usa">Usa la ficha y el cálculo de horas</p></article>
+<article class="pub"><img alt="Profesional de redes sociales trabajando desde casa" class="quem-img" height="507" loading="lazy" src="../assets/quem-social.jpg" width="760"/>
+<h3>Gestionas redes sociales por tu cuenta</h3>
+<p>Cambias de cliente varias veces al día. Quieres abrir el proyecto correcto y empezar a escribir con el tono adecuado, sin releer conversaciones anteriores.</p>
+<p class="usa">Usa la ficha y los textos de cada etapa</p></article>
+<article class="pub"><img alt="Integrante del equipo de contenido con un cuaderno" class="quem-img" height="507" loading="lazy" src="../assets/quem-equipe.jpg" width="760"/>
+<h3>Acabas de sumarte al equipo</h3>
+<p>Tienes que entregar el contenido del mes para un cliente que aún no conoces. Sigues las etapas, una por conversación, y sabes cuándo pedir ayuda.</p>
+<p class="usa">Usa la mesa del equipo y la revisión</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="El mes de un cliente en 6 etapas: ficha, plan del mes, guiones y textos para redes, anuncios, revisión y ajuste" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>El mes de un cliente en 6 etapas</h2>
+<p class="sub">La primera etapa se hace una sola vez por cliente. Las demás se repiten cada mes, cada una en una conversación nueva de Claude.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Arma la ficha del cliente</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Reúnes lo que ya tienes: conversaciones, información del encargo y publicaciones que el cliente aprobó o rechazó.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Organiza todo en 11 partes y hace una lista de lo que falta preguntar. Revisa la ficha y guárdala en un proyecto de Claude dedicado a ese cliente.</p></div>
+<p class="porque"><span>Por qué</span> La ficha guarda lo que sabes del cliente. Ya nadie tiene que acordarse de que odia los emojis.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Pide el plan del mes</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Indicas el objetivo del mes, las fechas y cuántas piezas quieres.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Te da los temas, las fechas y la primera frase de cada pieza, con la forma de hablar del cliente.</p></div>
+<p class="porque"><span>Por qué</span> El cliente aprueba la idea antes de que alguien dedique tiempo a escribir.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Escribe guiones y textos para redes</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Pegas las frases que aprobó el cliente.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Escribe reels, carruseles e historias. En otra conversación, escribe un texto para acompañar cada pieza. Si falta un dato, lo marca como CONFIRMAR.</p></div>
+<p class="porque"><span>Por qué</span> Inventar un precio o un horario es el error que más cuesta. La marca indica qué dato debes consultar.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Convierte la pieza con mejores resultados en un anuncio</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Eliges la pieza con mejores resultados e indicas el objetivo del anuncio.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Crea tres versiones: una parte del problema, otra de lo que el público quiere y otra de su duda más común.</p></div>
+<p class="porque"><span>Por qué</span> Quien ve el anuncio muchas veces no conoce al cliente. El texto de la publicación suele dar por sentado que ya lo conoce.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>Revisa en otra conversación</h3></header>
+<div class="quem"><span class="tag ia">La IA</span><p>Comprueba si cada pieza cumple las reglas y responde APROBAR, REVISAR o RECHAZAR. También indica qué regla aplica y en qué parte del texto.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>El espacio de trabajo del equipo cuenta caracteres y hashtags, y busca palabras prohibidas y números sin confirmar.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Lees todo antes de enviarlo. Empiezas por lo que se señaló en la revisión.</p></div>
+<p class="porque"><span>Por qué</span> Quien acaba de escribir suele defender su propio texto. Una conversación nueva permite revisarlo con otra mirada.</p>
+</article>
+<article class="passo">
+<header><span class="n">6</span><h3>Guarda el ajuste que pidió el cliente</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Pegas la respuesta del cliente tal como la escribió.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Corrige la pieza, distingue qué aplica solo esta vez y qué aplica siempre, y escribe la nueva regla.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Agregas la regla a la ficha y reemplazas el archivo en el proyecto.</p></div>
+<p class="porque"><span>Por qué</span> Claude no pasa información de una conversación a otra dentro del proyecto. Solo se conserva lo que está en los archivos.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Las 4 piezas</p>
+<h2>Cómo cuidar el tono, mantener la calidad y ahorrar tiempo</h2>
+<p class="sub">Las tres primeras animaciones muestran textos que Claude escribió o evaluó en nuestra prueba con clientes ficticios.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan ct-voz" data-cena="4"><div class="ctl"><span>El mismo tema, tres clientes</span><button data-btn="" type="button">Pausar</button></div><p class="assunto">Tema: <b>no lo dejes para el último momento</b></p>
+<div class="fala f1" data-at="1"><b>Panadería</b><p>"Ven por la mañana, con calma. Hay tiempo para saludarnos, contar quién viene a cenar y llevarte todo a casa sin prisas."</p></div>
+<div class="fala f2" data-at="2"><b>Abogada</b><p>"No tienes que resolver todo hoy. Puedes empezar con una carpeta, en el celular o en casa, y guardar tres cosas."</p></div>
+<div class="fala f3" data-at="3"><b>Taller</b><p>"El ruido de la moto no se va solo. El arreglo solo se vuelve más caro. El lunes rechina. El viernes te deja a pie."</p></div>
+<p class="nota" data-at="4">La misma instrucción, tres dosieres. Clientes ficticios.</p></div>
+<div class="jl-txt">
+<p class="num">Pieza 1</p>
+<h3>La ficha</h3>
+<p class="bom">Para que Claude escriba como habla el cliente, con su propio estilo.</p>
+<p>Tiene 11 partes breves. Las que más influyen en el texto son las frases reales del cliente, las publicaciones aprobadas y las rechazadas, con el motivo del rechazo. "Tono ligero" no dice mucho. "Si se acabó el pan, es porque estaba bueno" lo dice todo.</p><p>Cada regla lleva un número para que, al revisar el texto, puedas señalar cuál se incumplió.</p>
+<p class="analogia"><b>Como en el día a día:</b> es lo que el mesero de siempre recuerda de cada cliente: su mesa favorita, su plato sin cebolla. Ahora queda por escrito y el mesero nuevo también puede consultarlo.</p>
+<ul class="chips"><li>un archivo por cliente</li><li>frases reales</li><li>reglas numeradas</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan ct-rev" data-cena="5"><div class="ctl"><span>Revisión de tres textos para redes de la panadería</span><button data-btn="" type="button">Pausar</button></div><div class="lin" data-at="1"><p>"Once de la mañana. Salió la segunda hornada y el mostrador se llenó de pan caliente."</p><em class="ok" data-at="2">APROBAR</em></div>
+<div class="lin" data-at="3"><p>"…cae más ligero y ayuda a la digestión. <mark>Come sin culpa.</mark>"</p><em class="no" data-at="4">RECHAZAR<small>regla 2: no hablar de salud</small></em></div>
+<div class="lin" data-at="3"><p>"<mark>Toca el enlace de la bio</mark> y elige tu pastel."</p><em class="no" data-at="5">RECHAZAR<small>regla 5: los encargos se hacen en el mostrador</small></em></div></div>
+<div class="jl-txt">
+<p class="num">Pieza 2</p>
+<h3>La revisión por separado</h3>
+<p class="bom">Para detectar los errores antes de que el texto llegue al cliente.</p>
+<p>La IA comprueba todas las reglas de la ficha y da uno de tres veredictos. RECHAZAR indica que el texto incumple una regla o incluye un dato sin confirmar. REVISAR indica que cumple las reglas, pero se sale del tono o de la extensión. APROBAR indica que todo está en orden.</p><p>Una persona lee todo antes de enviarlo. El veredicto te dice por dónde empezar.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como pedirle a un colega que lea tu texto antes de la reunión. En un minuto ve lo que a ti ya se te pasa por alto.</p>
+<ul class="chips"><li>conversación nueva</li><li>muestra el fragmento</li><li>dice cómo corregirlo</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan ct-aju" data-cena="5"><div class="ctl"><span>De la solicitud del cliente a la próxima entrega</span><button data-btn="" type="button">Pausar</button></div><div class="balao" data-at="1">"Mis textos para redes tienen que terminar siempre con: Te espero en el mostrador."</div>
+<div class="seta" data-at="2" aria-hidden="true">↓</div>
+<div class="regra" data-at="2"><b>Regla 6, nueva en la ficha</b><span>SIEMPRE: terminar todos los textos para redes con "Te espero en el mostrador."</span></div>
+<div class="placar"><div data-at="3"><b>0 de 12</b><span>textos para redes con la frase, antes</span></div><div class="dep" data-at="5"><b>12 de 12</b><span>después, en conversaciones nuevas</span></div></div></div>
+<div class="jl-txt">
+<p class="num">Pieza 3</p>
+<h3>El ajuste que se vuelve regla</h3>
+<p class="bom">Para que el cliente solo tenga que pedirlo una vez.</p>
+<p>El cliente corrige con una frase breve: "Quita eso, suena a anuncio". La etapa 6 convierte la frase en una regla fácil de comprobar y la deja lista para agregar a la ficha. Si la solicitud contradice una regla anterior, la etapa muestra ambas y pregunta cuál se aplica.</p>
+<p class="analogia"><b>Como en el día a día:</b> es anotar "menos sal" en la receta para acordarte el próximo domingo.</p>
+<ul class="chips"><li>la regla tiene fecha</li><li>las palabras del cliente</li><li>se aplica en la próxima entrega</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan ct-hor" data-cena="5"><div class="ctl"><span>Minutos por pieza (cifras de ejemplo)</span><button data-btn="" type="button">Pausar</button></div><div class="et" data-at="1"><span>Guiones</span><i class="a" style="--w:100%"></i><i class="b" style="--w:58%"></i><em>45 → 26</em></div>
+<div class="et" data-at="2"><span>Textos para redes</span><i class="a" style="--w:44%"></i><i class="b" style="--w:17%"></i><em>20 → 8</em></div>
+<div class="et" data-at="3"><span>Plan de contenidos</span><i class="a" style="--w:33%"></i><i class="b" style="--w:12%"></i><em>15 → 6</em></div>
+<div class="et pior" data-at="4"><span>Revisión</span><i class="a" style="--w:33%"></i><i class="b" style="--w:38%"></i><em>15 → 17</em></div>
+<p class="nota" data-at="5">La revisión llevó más tiempo. El equipo ajusta esa etapa el mes siguiente.</p></div>
+<div class="jl-txt">
+<p class="num">Pieza 4</p>
+<h3>El registro de horas</h3>
+<p class="bom">Para saber si ahorras tiempo y dónde todavía lo pierdes.</p>
+<p>El equipo anota cuántas horas lleva cada etapa y cuántas piezas termina. La mesa compara los minutos por pieza de cada cliente a lo largo del tiempo. Un mes con más piezas puede sumar más horas aunque cada pieza lleve menos tiempo.</p><p>Empieza a anotar antes de cambiar el proceso. Así podrás mostrar cuánto tiempo ahorraste.</p>
+<p class="analogia"><b>Como en el día a día:</b> es como pesarte antes de empezar una dieta. Si solo te pesas después, no sabes cuánto bajaste.</p>
+<ul class="chips"><li>minutos por pieza</li><li>etapa por etapa</li><li>también muestra qué empeoró</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Ficha</th><th>Revisión</th><th>Ajuste</th><th>Horas</th></tr></thead>
+<tbody>
+<tr><th>Cuándo usarlo</th><td>una vez por cliente</td><td>antes de cada envío</td><td>con cada respuesta del cliente</td><td>al final de cada etapa</td></tr>
+<tr><th>Quién lo hace</th><td>quien conoce al cliente, con la IA</td><td>la IA, la mesa y una persona</td><td>quien recibió la respuesta, con la IA</td><td>cada persona anota sus horas</td></tr>
+<tr><th>Qué pasa si falta</th><td>el texto suena genérico</td><td>el cliente encuentra el error</td><td>el cliente vuelve a pedir el mismo ajuste</td><td>nadie sabe si hubo una mejora</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Preguntas importantes</p>
+<h2>Tres dudas antes de cambiar el proceso</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Y si la IA mezcla la información de dos clientes?</h3>
+<figure class="q-img"><img alt="Tres recipientes separados con pintura de distintos colores, cada uno con su propio pincel" loading="lazy" src="../assets/q-mistura.jpg" width="760" height="507"/></figure>
+<div class="duas">
+<div class="bloco"><h3>Un proyecto por cliente</h3><p>Un proyecto es un espacio separado dentro de Claude, con sus propios archivos y conversaciones. La ficha de la panadería va en su proyecto y el de la abogada, en el suyo.</p></div>
+<div class="bloco"><h3>Dónde todavía puede haber errores</h3><p>Con las prisas, alguien puede abrir el proyecto equivocado o pegar el texto de otro cliente. Por eso cada proyecto lleva el nombre del cliente y, al revisar, se compara todo con su ficha.</p></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> cada color de pintura tiene su propio recipiente y su propio pincel. Mezclarlos requiere esfuerzo. Si están separados, nadie tiene que estar pendiente de que no se mezclen.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿Cuántas horas voy a ahorrar?</h3>
+<figure class="q-img"><img alt="Reloj de mesa junto a una tabla sujetapapeles con un cuadro llenado a mano" loading="lazy" src="../assets/q-horas.jpg" width="760" height="507"/></figure>
+<div class="duas">
+<div class="bloco"><h3>No lo sabemos</h3><p>Depende de cuántos clientes tengas y de cuánto tiempo pierdas hoy repitiendo trabajo. No medimos el tiempo en una agencia real, así que no damos una cifra.</p></div>
+<div class="bloco"><h3>Cómo averiguarlo</h3><p>Elige dos o tres clientes. Registra cuánto tardas durante un mes con el proceso actual y durante otro mes con el kit. La tabla te muestra la diferencia y qué etapa todavía toma más tiempo.</p></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> nadie sabe cuánto va a bajar tu recibo de luz con la ducha nueva. Pero si tienes el recibo del mes pasado a la mano, puedes averiguarlo en 30 días.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>¿No es mejor automatizar todo de una vez?</h3>
+<figure class="q-img"><img alt="Una mano arma la primera pieza en la mesa, frente a una cinta transportadora detenida" loading="lazy" src="../assets/q-automacao.jpg" width="760" height="507"/></figure>
+<div class="duas">
+<div class="bloco"><h3>Primero a mano</h3><p>Si automatizas un proceso que todavía cambia cada semana, solo vas a cometer los mismos errores más rápido. Trabaja un mes entero copiando y pegando. Si una etapa sale igual tres veces seguidas, ya puedes automatizarla.</p></div>
+<div class="bloco"><h3>¿Y cuando haya más material?</h3><p>En los planes de pago, cuando los archivos del proyecto se acercan al límite, Claude empieza a buscar por su cuenta solo los fragmentos relevantes. No necesitas crear un sistema para eso.</p></div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> en una pastelería, primero ajustan la receta en un tazón y luego compran la batidora industrial.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Qué consume el cupo de IA</p>
+<h2>Qué usa IA y qué hace el programa</h2>
+<p class="sub">No se cobra por texto. Las etapas usan el cupo de mensajes de la cuenta de Claude que ya tienes. La mesa del equipo no consume ese cupo.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Ficha, plan de contenidos, guiones, textos para redes, anuncios, revisión y ajustes. Cada etapa es una conversación.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu navegador</h3><p class="mut">La mesa del equipo revisa las palabras, los tamaños y los números. También calcula las horas. Lo que pegues ahí se queda en tu computadora.</p></div>
+<div class="bloco"><h3>🔌 API de servicio</h3><p class="mut">Ninguna. El kit no te pide una clave ni que te registres.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde cambias el modelo</th></tr>
+<tr><td>Ficha, plan de contenidos, textos, revisión y ajustes</td><td>🧠 Claude, en el navegador</td><td>cupo de tu cuenta</td><td>en el selector de modelo de la conversación</td></tr>
+<tr><td>Verificación de las piezas</td><td>⚙️ Mesa del equipo</td><td>nada</td><td>no usa ningún modelo</td></tr>
+<tr><td>Cálculo de las horas</td><td>⚙️ Mesa del equipo</td><td>nada</td><td>no usa ningún modelo</td></tr>
+<tr><td>Repetir nuestra prueba (opcional)</td><td>🧠 Claude Code</td><td>cupo de tu plan</td><td>con <code>--modelo</code> al ejecutar la prueba</td></tr>
+</table>
+<p class="sub">El kit funciona con el modelo que elijas.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de empezar</p>
+<h2>Qué necesitas y qué no promete el kit</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Una cuenta en Claude.</strong><span>Con la cuenta gratis puedes tener hasta cinco proyectos, uno por cliente, con un límite de uso menor al de los planes de pago (verificado el 22 de diciembre de 2026).</span></div></li>
+<li><div><strong>Una carpeta compartida con el equipo.</strong><span>Ahí se guarda la ficha oficial. Solo los planes Team y Enterprise permiten compartir un proyecto de Claude. Con los demás planes, cada persona crea su propio proyecto con la ficha de la carpeta.</span></div></li>
+<li><div><strong>Unos cinco textos del cliente.</strong><span>Tres que haya aprobado y dos que haya rechazado, con el motivo del rechazo.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Sustituir la revisión humana.</strong><span>La revisión ayuda, pero el cliente tiene la última palabra.</span></div></li>
+<li><div><strong>Ahorrar una cantidad fija de horas.</strong><span>Te enseña a medir cuánto tiempo ahorras.</span></div></li>
+<li><div><strong>Conocer las normas de la profesión del cliente.</strong><span>El derecho, la salud y las finanzas tienen sus propias reglas de publicidad. Inclúyelas en la ficha con ayuda del cliente.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Empieza con un cliente: pega esta instrucción en Claude</h2>
+<ol class="tres">
+<li><p>Elige al cliente que más te pide cambios en los textos y reúne conversaciones, el resumen del encargo y publicaciones anteriores. Elimina las contraseñas y los datos personales. Abre una conversación en Claude, pega la instrucción y agrega el material al final.</p></li>
+<li><p>Revisa la ficha y guárdala en un archivo de texto (puedes usar el bloc de notas). En Claude, crea un proyecto con el nombre del cliente y agrega el archivo.</p></li>
+<li><p>Abre la <a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=es" target="_blank" rel="noopener">mesa del equipo</a>, copia las "Instrucciones del proyecto" y pégalas en el campo de instrucciones. Así Claude leerá siempre la ficha. Para probarlo, pregunta en una conversación del proyecto: "¿Cuáles son las reglas R1 y R2 de este cliente?"</p></li>
+<li><p>En la misma mesa, copia "Pauta del mes" y empieza. Las instrucciones para las demás etapas están justo debajo, en orden.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>Con esta instrucción creas la ficha en la primera de las 6 etapas.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Quiero crear la ficha de un cliente de mi agencia para que escribas con su voz y respetes sus reglas. Todavía no escribas ninguna publicación.
+
+Al final voy a pegar lo que tengo del cliente: conversaciones, el resumen del encargo y publicaciones anteriores. Con ese material, crea una ficha con estas 11 secciones, en este orden y con estos títulos exactos: "## 1. Quién es", "## 2. Público", "## 3. Posicionamiento", "## 4. Voz", "## 5. Reglas", "## 6. Palabras prohibidas", "## 7. Límites", "## 8. Datos confirmados", "## 9. Textos aprobados", "## 10. Textos rechazados" y "## 11. Ajustes del cliente".
+
+Indicaciones:
+- Copia sus frases tal como las dijo, entre comillas y sin retocarlas.
+- Convierte cada "me gusta esto" o "no quiero aquello" en una regla numerada, así: "- [R1] NO SE PERMITE: …".
+- En Palabras prohibidas, escribe una por línea, con un guion, sin comillas ni explicaciones: "- palabra". Explica el motivo en la regla. Si el cliente no ha prohibido ninguna, escribe "- ninguna por ahora".
+- En Límites, indica el máximo de caracteres solo para estos tipos de contenido: leyenda (el texto de la publicación), reel, carrusel, stories y anuncio. Usa este formato: "- leyenda: 700". Indica también el máximo de hashtags: "- hashtags: 3". Si no te doy los límites, propón algunos y aclara que son sugerencias.
+- En Datos confirmados, incluye solo lo que esté escrito en el material. No hagas deducciones.
+- En Textos aprobados y Textos rechazados, copia los textos completos con este formato: "- A1: …" y "- X1: … · Motivo: …".
+- Deja lo que falte entre corchetes: [preguntar al cliente: …].
+
+Entrega la ficha en un solo bloque, lista para que la guarde como ficha.md. Después, enumera hasta 10 preguntas pendientes para el cliente, de la más importante a la menos importante. En 3 líneas, explícame cómo crear un proyecto en Claude solo para este cliente y agregar la ficha.
+
+MATERIAL DEL CLIENTE:
+[pega aquí]</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres ver cómo funciona?</h3><p class="mut">Abre la <a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=es" target="_blank" rel="noopener">mesa del equipo</a> en la pestaña "2. Piezas" y toca "Usar un ejemplo". No necesitas una cuenta.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">El kit trae textos y una página que puedes usar sin instalar nada. El repositorio está en <a href="https://github.com/inematds/cliente-no-tom" target="_blank" rel="noopener">github.com/inematds/cliente-no-tom</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los archivos y las pruebas están en el <a href="https://github.com/inematds/cliente-no-tom/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Si quieres armar el kit desde cero, consulta la <a href="https://github.com/inematds/cliente-no-tom/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Qué probamos con tres clientes ficticios</h2>
+<div class="numeros">
+<div class="numero"><b>45 de 45</b><span>textos para redes con errores puestos a propósito fueron rechazados por la regla correspondiente: 15 textos, tres rondas.</span></div>
+<div class="numero"><b>18 de 18</b><span>textos para redes sin errores fueron aprobados: seis textos, tres rondas.</span></div>
+<div class="numero"><b>7 → 0</b><span>textos que superaron el límite de longitud, de un total de 36. Eran 7 cuando el kit solo indicaba el límite. Bajaron a cero cuando empezamos a pedir el 80% de ese límite.</span></div>
+<div class="numero"><b>0 → 12</b><span>textos con la frase que pidió el cliente, de un total de 12, después de añadir el ajuste a la ficha.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Hicimos la prueba el 22 de diciembre de 2026 con los mismos textos del kit. Usamos Claude Code, no el sitio web de Claude. Los errores eran fáciles de detectar y los pusimos a propósito. En tu día a día habrá casos más difíciles. No medimos cuánto tiempo tomó. Para saber más sobre los proyectos de Claude, consulta el <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">centro de ayuda</a> (en inglés).</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Copias los textos, los pegas en Claude y revisas el resultado en una página del navegador.</p></details>
+<details><summary>¿Y si el cliente casi no me dio material?</summary><p>Pídele un audio de cinco minutos en el que cuente cómo atiende a sus clientes y una lista de dos publicaciones que jamás haría. Con la instrucción de arriba, Claude también te dice qué preguntas faltan.</p></details>
+<details><summary>¿Puedo poner datos del cliente en Claude?</summary><p>Acuerda primero con el cliente qué puedes compartir. La ficha necesita el tono del cliente, sus reglas y datos públicos. Deja fuera las contraseñas, los documentos de identidad y los datos personales de consumidores.</p></details>
+<details><summary>¿Funciona con otra IA?</summary><p>Los textos están escritos en portugués sencillo. Puedes pegarlos en otra IA que acepte archivos. Solo hicimos la prueba con Claude.</p></details>
+<details><summary>¿Qué hago si la IA rechaza algo que está bien?</summary><p>Lee la regla que citó. Muchas veces está mal redactada. Corrígela en la ficha para que la próxima revisión salga mejor.</p></details>
+<details><summary>¿Por qué abrir una conversación nueva en cada etapa?</summary><p>En una conversación larga se acumulan borradores e ideas descartadas. En una nueva, Claude solo lee la ficha y lo que pegaste.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>¿Qué cliente te devuelve más textos diciendo "yo no hablo así"?</h2>
+<p>Empieza por ese cliente. El kit Cliente no Tom es gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=es" target="_blank" rel="noopener">Mesa del equipo</a> <span>·</span> <a href="https://github.com/inematds/cliente-no-tom/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (guía práctica)</a> <span>·</span> <a href="https://github.com/inematds/cliente-no-tom" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Cliente no Tom · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/cliente-no-tom" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='cliente-no-tom-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

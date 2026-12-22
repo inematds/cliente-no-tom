@@ -77,7 +77,7 @@ O teste da tela pede o Playwright: `PLAYWRIGHT=<pasta do playwright> node tests/
 
 ### O que a mesa não confere
 
-Tom de voz, promessa exagerada e regra de sentido ("não falar de saúde") ficam com a etapa 5 e com quem lê. O aviso de número só olha número com unidade ou moeda; "quatro da tarde" passa.
+Tom de voz, promessa exagerada e regra de sentido ("não falar de saúde") ficam com a etapa 5 e com quem lê. O aviso de número compara o número com a unidade ou a moeda (R$ 31 não é 31 anos); "quatro da tarde" passa.
 
 ## Licença
 

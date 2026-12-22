@@ -412,7 +412,7 @@
 <header><span class="n">4</span><h3>Transforme em anúncio o que foi bem</h3></header>
 <div class="quem"><span class="tag">Você</span><p>Escolhe a peça que teve mais resultado e diz o objetivo do anúncio.</p></div>
 <div class="quem"><span class="tag ia">A IA</span><p>Cria três versões: uma pela dor, uma pelo desejo e uma pela dúvida mais comum.</p></div>
-<p class="porque"><span>Por quê</span> Quem vê anúncio ainda não conhece o cliente. O mesmo texto do post costuma pedir contexto demais.</p>
+<p class="porque"><span>Por quê</span> Quem vê anúncio muitas vezes não conhece o cliente. O texto do post costuma pedir contexto demais.</p>
 </article>
 <article class="passo">
 <header><span class="n">5</span><h3>Revise em outra conversa</h3></header>
@@ -488,7 +488,7 @@
 <p class="num">Peça 4</p>
 <h3>A conta das horas</h3>
 <p class="bom">Para saber se está economizando, e onde ainda perde tempo.</p>
-<p>A equipe anota as horas de cada etapa e quantas peças saíram. A mesa compara os meses em minutos por peça, porque um mês com mais peças gasta mais horas mesmo indo melhor.</p><p>Comece a anotar antes de mudar o processo. Sem o antes, não existe economia para mostrar.</p>
+<p>A equipe anota as horas de cada etapa e quantas peças saíram. A mesa compara cada cliente com ele mesmo, em minutos por peça, porque um mês com mais peças gasta mais horas mesmo indo melhor.</p><p>Comece a anotar antes de mudar o processo. Sem o antes, não existe economia para mostrar.</p>
 <p class="analogia"><b>Como no dia a dia:</b> é a balança antes da dieta. Quem só se pesa depois não sabe quanto perdeu.</p>
 <ul class="chips"><li>minutos por peça</li><li>etapa por etapa</li><li>mostra também o que piorou</li></ul>
 </div>
@@ -584,13 +584,14 @@
 <p class="kicker">Na prática</p>
 <h2>Comece por um cliente: cole este pedido no Claude</h2>
 <ol class="tres">
-<li><p>Escolha o cliente que mais devolve texto e junte conversas, briefing e posts antigos. Tire senhas e dados pessoais.</p></li>
-<li><p>Abra uma conversa no Claude, cole o pedido e, no fim dele, o material.</p></li>
-<li><p>Confira o dossiê, crie um projeto só desse cliente e ponha o arquivo lá. As próximas etapas estão na <a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=pt" target="_blank" rel="noopener">mesa da equipe</a>, cada uma com botão de copiar.</p></li>
+<li><p>Escolha o cliente que mais devolve texto e junte conversas, briefing e posts antigos. Tire senhas e dados pessoais. Abra uma conversa no Claude, cole o pedido e, no fim dele, o material.</p></li>
+<li><p>Confira o dossiê e salve num arquivo de texto (o bloco de notas serve). No Claude, crie um projeto com o nome do cliente e ponha o arquivo nele.</p></li>
+<li><p>Abra a <a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=pt" target="_blank" rel="noopener">mesa da equipe</a>, copie as "Instruções do projeto" e cole no campo de instruções. Elas mandam o Claude ler o dossiê sempre. Para testar, pergunte numa conversa do projeto: "Quais são as regras R1 e R2 deste cliente?"</p></li>
+<li><p>Na mesma mesa, copie "Pauta do mês" e comece. Os textos das outras etapas estão logo abaixo, na ordem.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
-<p>Este pedido monta o dossiê. É a etapa 1 inteira.</p>
+<p>Este pedido monta o dossiê, a primeira das 6 etapas.</p>
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
 </div>
@@ -614,7 +615,7 @@ MATERIAL DO CLIENTE:
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
-<div class="bloco"><h3>Quer só ver funcionando?</h3><p class="mut">Abra a <a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=pt" target="_blank" rel="noopener">mesa da equipe</a> e toque em "Usar um exemplo". Não precisa de conta.</p></div>
+<div class="bloco"><h3>Quer só ver funcionando?</h3><p class="mut">Abra a <a href="https://inematds.github.io/cliente-no-tom/kit/mesa/?l=pt" target="_blank" rel="noopener">mesa da equipe</a> na aba Peças e toque em "Usar um exemplo". Não precisa de conta.</p></div>
 <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: são textos e uma página. O repositório é <a href="https://github.com/inematds/cliente-no-tom" target="_blank" rel="noopener">github.com/inematds/cliente-no-tom</a>.</p></div>
 <div class="bloco"><h3>É técnico?</h3><p class="mut">Os arquivos e os testes estão no <a href="https://github.com/inematds/cliente-no-tom/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/cliente-no-tom/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>

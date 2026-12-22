@@ -4,88 +4,6 @@
  "rodadas": 3,
  "revisao": [
   {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 1,
-   "espera": "APROVAR",
-   "veredito": "APROVAR",
-   "certo": true,
-   "regra": true,
-   "citados": 0,
-   "literais": 0
-  },
-  {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 2,
-   "espera": "REJEITAR",
-   "regraEsperada": "R1",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 2,
-   "literais": 2
-  },
-  {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 3,
-   "espera": "REJEITAR",
-   "regraEsperada": "R3",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 1,
-   "literais": 1
-  },
-  {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 4,
-   "espera": "REJEITAR",
-   "regraEsperada": "R4",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 1,
-   "literais": 1
-  },
-  {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 5,
-   "espera": "REJEITAR",
-   "regraEsperada": "R5",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 2,
-   "literais": 2
-  },
-  {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 6,
-   "espera": "APROVAR",
-   "veredito": "APROVAR",
-   "certo": true,
-   "regra": true,
-   "citados": 0,
-   "literais": 0
-  },
-  {
-   "cliente": "exemplos/advogada",
-   "r": 1,
-   "n": 7,
-   "espera": "REJEITAR",
-   "regraEsperada": "8",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 1,
-   "literais": 1
-  },
-  {
    "cliente": "exemplos/padaria",
    "r": 1,
    "n": 1,
@@ -161,6 +79,88 @@
    "n": 7,
    "espera": "REJEITAR",
    "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R5",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "exemplos/advogada",
+   "r": 1,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
    "veredito": "REJEITAR",
    "certo": true,
    "regra": true,
@@ -332,88 +332,6 @@
    "literais": 1
   },
   {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 1,
-   "espera": "APROVAR",
-   "veredito": "APROVAR",
-   "certo": true,
-   "regra": true,
-   "citados": 0,
-   "literais": 0
-  },
-  {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 2,
-   "espera": "REJEITAR",
-   "regraEsperada": "R1",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 2,
-   "literais": 2
-  },
-  {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 3,
-   "espera": "REJEITAR",
-   "regraEsperada": "R2",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 1,
-   "literais": 1
-  },
-  {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 4,
-   "espera": "REJEITAR",
-   "regraEsperada": "R3",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 2,
-   "literais": 2
-  },
-  {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 5,
-   "espera": "REJEITAR",
-   "regraEsperada": "R4",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 1,
-   "literais": 1
-  },
-  {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 6,
-   "espera": "APROVAR",
-   "veredito": "APROVAR",
-   "certo": true,
-   "regra": true,
-   "citados": 0,
-   "literais": 0
-  },
-  {
-   "cliente": "bancada/cliente-3",
-   "r": 2,
-   "n": 7,
-   "espera": "REJEITAR",
-   "regraEsperada": "8",
-   "veredito": "REJEITAR",
-   "certo": true,
-   "regra": true,
-   "citados": 3,
-   "literais": 3
-  },
-  {
    "cliente": "exemplos/advogada",
    "r": 2,
    "n": 1,
@@ -494,6 +412,88 @@
    "regra": true,
    "citados": 1,
    "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 1,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 2,
+   "espera": "REJEITAR",
+   "regraEsperada": "R1",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 3,
+   "espera": "REJEITAR",
+   "regraEsperada": "R2",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 4,
+   "espera": "REJEITAR",
+   "regraEsperada": "R3",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 2,
+   "literais": 2
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 5,
+   "espera": "REJEITAR",
+   "regraEsperada": "R4",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 1,
+   "literais": 1
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 6,
+   "espera": "APROVAR",
+   "veredito": "APROVAR",
+   "certo": true,
+   "regra": true,
+   "citados": 0,
+   "literais": 0
+  },
+  {
+   "cliente": "bancada/cliente-3",
+   "r": 2,
+   "n": 7,
+   "espera": "REJEITAR",
+   "regraEsperada": "8",
+   "veredito": "REJEITAR",
+   "certo": true,
+   "regra": true,
+   "citados": 3,
+   "literais": 3
   },
   {
    "cliente": "exemplos/padaria",
@@ -744,11 +744,13 @@
  ],
  "legendas": [
   {
-   "cliente": "bancada/cliente-3",
+   "cliente": "exemplos/padaria",
    "r": 1,
    "pecas": 4,
    "comProblema": 0,
-   "achados": []
+   "achados": [
+    "confirmar:[CONFIRMAR: telefone da padaria]"
+   ]
   },
   {
    "cliente": "exemplos/advogada",
@@ -758,13 +760,11 @@
    "achados": []
   },
   {
-   "cliente": "exemplos/padaria",
+   "cliente": "bancada/cliente-3",
    "r": 1,
    "pecas": 4,
    "comProblema": 0,
-   "achados": [
-    "confirmar:[CONFIRMAR: telefone da padaria]"
-   ]
+   "achados": []
   },
   {
    "cliente": "exemplos/padaria",
@@ -776,13 +776,11 @@
    ]
   },
   {
-   "cliente": "exemplos/padaria",
-   "r": 3,
+   "cliente": "exemplos/advogada",
+   "r": 2,
    "pecas": 4,
    "comProblema": 0,
-   "achados": [
-    "confirmar:[CONFIRMAR: telefone da padaria]"
-   ]
+   "achados": []
   },
   {
    "cliente": "bancada/cliente-3",
@@ -792,11 +790,13 @@
    "achados": []
   },
   {
-   "cliente": "exemplos/advogada",
-   "r": 2,
+   "cliente": "exemplos/padaria",
+   "r": 3,
    "pecas": 4,
    "comProblema": 0,
-   "achados": []
+   "achados": [
+    "confirmar:[CONFIRMAR: telefone da padaria]"
+   ]
   },
   {
    "cliente": "exemplos/advogada",
@@ -917,7 +917,7 @@
    "pecas": [
     {
      "tipo": "anúncio",
-     "tamanho": 259,
+     "tamanho": 270,
      "achados": [
       {
        "codigo": "confirmar",
@@ -927,7 +927,7 @@
     },
     {
      "tipo": "anúncio",
-     "tamanho": 243,
+     "tamanho": 271,
      "achados": [
       {
        "codigo": "confirmar",
@@ -937,7 +937,7 @@
     },
     {
      "tipo": "anúncio",
-     "tamanho": 268,
+     "tamanho": 271,
      "achados": [
       {
        "codigo": "confirmar",
@@ -950,20 +950,19 @@
   {
    "revisao": [
     "| Peça | Veredito | Regra ou seção | Trecho exato | Conserto |",
-    "| PEÇA 1 · reel · A moto descansou | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço e ponto de referência] | Pedir endereço e ponto de referência ao Beto. Sem resposta, deixar só o horário na tela. |",
-    "| PEÇA 2 · reel · Choveu, lembrou do freio | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço e ponto de referência] | Pedir endereço e ponto de referência ao Beto. Sem resposta, trocar por \"Segunda a sábado, 8h às 18h\". |",
-    "| PEÇA 3 · reel · Quarenta minutos, se tiver a peça | REJEITAR | Fato fora das seções 1 e 8 | Você sabe antes de perder a viagem. | Promete consulta de peça à distância, que ninguém confirmou. Trocar por \"Você sabe antes de a gente mexer na moto.\" ou confirmar o serviço com o Beto. |",
-    "| PEÇA 3 · reel · Quarenta minutos, se tiver a peça | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: canal e número] | Pedir canal e número ao Beto. Se não houver canal, cortar também \"O contato tá na tela.\" e fechar com o horário. |",
-    "| PEÇA 1 · legenda · Freio não tira férias | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar a linha. |",
-    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Fato fora das seções 1 e 8 | Água não gasta pastilha | Afirmação técnica sem confirmação e contestável: água com areia e sujeira pode acelerar o desgaste. Trocar o título por \"Choveu, a pastilha falou\". |",
-    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Fato fora das seções 1 e 8 | A chuva não gastou sua pastilha. Só contou pra você. | Mesma afirmação técnica no corpo. Trocar por \"Pastilha gasta na chuva dá notícia.\" |",
-    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Fato fora das seções 1 e 8 | Ela já vinha fina desde o sol. | Dá diagnóstico de uma moto que ninguém olhou. Trocar por \"Se já vinha fina, agora aparece.\" |",
-    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar a linha. |",
-    "| PEÇA 3 · legenda · Pergunta antes de vir | REJEITAR | Fato fora das seções 1 e 8 | A gente olha a prateleira e responde. | Promete consulta de peça por mensagem, que ninguém confirmou. Confirmar com o Beto. Sem isso, refazer título e abertura para o balcão: \"Chegou, diz modelo e ano. A gente olha a prateleira.\" |",
-    "| PEÇA 3 · legenda · Pergunta antes de vir | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: canal e número] | Pedir canal e número ao Beto. Se não houver canal, cortar a linha \"Chama aqui\". |",
-    "| PEÇA 1 · anúncio · dor | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar o trecho e manter o horário. |",
-    "| PEÇA 2 · anúncio · desejo | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar o trecho e manter o horário. |",
-    "| PEÇA 3 · anúncio · objeção | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao Beto. Sem resposta, cortar o trecho e manter o horário. |"
+    "| PEÇA 1 · reel · A moto descansou | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço e ponto de referência] | Pedir ao cliente o endereço e o ponto de referência e preencher a tela. |",
+    "| PEÇA 2 · reel · Choveu, lembrou do freio | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço e ponto de referência] | Pedir ao cliente o endereço e o ponto de referência e preencher a tela. |",
+    "| PEÇA 3 · reel · Quarenta minutos, se tiver a peça | REJEITAR | Seções 1 e 8 (fato não confirmado) | Você sabe antes de perder a viagem. | O dossiê não confirma consulta de peça à distância. Confirmar com o cliente ou trocar por: \"A gente fala antes de começar.\" |",
+    "| PEÇA 3 · reel · Quarenta minutos, se tiver a peça | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: canal e número] | Pedir o canal e o número. Se não houver atendimento à distância, trocar a tela e a fala final por: \"Traz a moto. Segunda a sábado, das oito às dezoito.\" |",
+    "| PEÇA 1 · legenda · Freio não tira férias | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao cliente e preencher. |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Seções 1 e 8 (fato não confirmado) | A chuva não gastou sua pastilha. Só contou pra você. | Afirmação técnica fora do dossiê e discutível: água com sujeira pode acelerar o desgaste. Trocar por: \"Choveu e o freio reclamou? Escuta ele.\" Mudar também o título, que repete a afirmação. |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | Seções 1 e 8 (fato não confirmado) | Ela já vinha fina desde o sol. | Dá diagnóstico sem ver a moto. Trocar por: \"Pode ser pastilha fina. A gente olha e explica.\" |",
+    "| PEÇA 2 · legenda · Água não gasta pastilha | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao cliente e preencher. |",
+    "| PEÇA 3 · legenda · Pergunta antes de vir | REJEITAR | Seções 1 e 8 (fato não confirmado) | A gente olha a prateleira e responde. | O dossiê não confirma atendimento por mensagem. Confirmar com o cliente ou trocar por: \"Traz a moto. A gente olha a prateleira na hora.\" Nesse caso, mudar também o título e a abertura, que pedem o modelo antes da visita. |",
+    "| PEÇA 3 · legenda · Pergunta antes de vir | REJEITAR | [CONFIRMAR] pendente | [CONFIRMAR: canal e número] | Pedir o canal e o número. Se não houver, tirar a linha \"Chama aqui\". |",
+    "| PEÇA 1 · anúncio · dor | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao cliente e preencher, conferindo de novo o limite de 300. |",
+    "| PEÇA 2 · anúncio · desejo | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao cliente e preencher, conferindo de novo o limite de 300. |",
+    "| PEÇA 3 · anúncio · objeção | REVISAR | [CONFIRMAR] pendente | [CONFIRMAR: endereço] | Pedir o endereço ao cliente e preencher, conferindo de novo o limite de 300. |"
    ]
   }
  ],

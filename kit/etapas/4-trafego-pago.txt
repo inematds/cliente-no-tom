@@ -4,7 +4,7 @@ Peça que foi bem no orgânico: [cole o texto e, se tiver, o resultado]
 Objetivo do anúncio: [mensagem no WhatsApp, visita à loja, cadastro…]
 Quem vai ver: [quem ainda não conhece o cliente, quem já visitou…]
 
-Quem vê anúncio não conhece o cliente e não pediu para ver. Escreva 3 versões, cada uma com um ângulo diferente: a dor, o desejo e a objeção mais comum. Em cada uma:
+Quem vê anúncio não pediu para ver e, muitas vezes, nem conhece o cliente. Escreva 3 versões, cada uma com um ângulo diferente: a dor, o desejo e a objeção mais comum. Em cada uma:
 - texto principal, com a ideia na primeira linha
 - título, com até 40 caracteres
 - o que aparece na imagem ou nos 3 primeiros segundos

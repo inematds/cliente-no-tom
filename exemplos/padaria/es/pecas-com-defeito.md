@@ -5,4 +5,4 @@ Once de la mañana. Salió la segunda hornada y el mostrador se calentó. Tú ll
 Pan artesanal calientito a las 19h, por R$ 12,90. ¡Imperdible!
 
 ### PIEZA 3 · leyenda · pedido
-Anotamos tu pedido en el mostrador o por teléfono: [CONFIRMAR: telefone]
+Anotamos tu pedido en el mostrador o por teléfono: [CONFIRMAR: teléfono]
