@@ -22,6 +22,28 @@ Mesa da equipe, com cada texto e botão de copiar: **https://inematds.github.io/
 | **Playbook** | [PLAYBOOK.md](PLAYBOOK.md) | do primeiro dossiê ao segundo mês medido |
 | **Kit** | a pasta [kit/](kit/) | dossiê-modelo, textos das etapas, folha da equipe e mesa |
 
+## O que vem no kit
+
+Este kit serve para você cuidar do conteúdo de vários clientes com a IA, cada um com a própria voz, num processo que qualquer pessoa da equipe consegue repetir. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Dossiê-modelo do cliente](kit/dossie-modelo.md)**: guarda num arquivo a voz, as regras, os limites, os dados confirmados e os exemplos de cada cliente.
+- **[Pedido para montar o dossiê](kit/etapas/0-montar-o-dossie.txt)**: transforma conversas e posts antigos em dossiê e lista até 10 perguntas que faltam para o cliente.
+- **[Instruções do projeto no Claude](kit/instrucoes-do-projeto.txt)**: manda a IA ler o dossiê antes de escrever, cumprir as regras e marcar o que falta confirmar.
+- **[Textos para criar o mês](kit/etapas)**: pedem à IA a pauta, os roteiros, as legendas e três versões de anúncio, um texto pronto por etapa.
+- **[Revisão separada](kit/etapas/5-revisao.txt)**: pede à IA que aprove, mande revisar ou rejeite cada peça, com a regra, o trecho e o conserto.
+- **[Ajuste que vira regra](kit/etapas/6-ajuste-do-cliente.txt)**: pede a peça corrigida e as linhas prontas para guardar no dossiê o que o cliente quer para sempre.
+- **[Mesa da equipe](kit/mesa/index.html)**: reúne os textos com botão de copiar e aponta falhas no dossiê, palavras proibidas, excessos e números a confirmar.
+- **[Planilha e conta das horas](kit/horas.csv)**: registra as horas por etapa; a mesa compara os minutos por peça do primeiro mês com os do último.
+
+**O que vem junto**
+
+- **[Folha da equipe](kit/folha-da-equipe.md)**: mostra numa página o que colar em cada etapa, o que sai e o que conferir antes de seguir.
+- **[Playbook](PLAYBOOK.md)**: explica o caminho do primeiro dossiê ao segundo mês medido, com conferências e saídas para problemas comuns.
+- **[Exemplos preenchidos](exemplos)**: mostram os dossiês de uma padaria e de uma advogada fictícias, peças com defeito e uma planilha de horas.
+- **[Testes e resultados](bancada/RESULTADOS.md)**: mostram o que foi testado com clientes fictícios, o que falhou e os limites; repetir pede Node e Claude Code.
+
 ## O processo, do início ao fim
 
 Quem faz: 🧠 você, com o Claude ao lado · ⚙️ a mesa da equipe, no navegador.

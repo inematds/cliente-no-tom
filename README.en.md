@@ -22,6 +22,28 @@ Team desk, with a copy button for each prompt, at **https://inematds.github.io/c
 | **Playbook** | [PLAYBOOK.md](PLAYBOOK.en.md) | go from your first client file to your second month of tracking |
 | **Kit** | the [kit/](kit/) folder | client file template, prompts for each step, team reference sheet, and team desk |
 
+## What’s in the kit
+
+This kit helps you use AI to create content for several clients, each in their own voice, with a process anyone on your team can follow. Here’s what you get:
+
+**The main pieces**
+
+- **[Client file template](kit/en/dossie-modelo.md)**: keeps each client’s voice, rules, limits, confirmed facts, and examples in one file.
+- **[Prompt to build the client file](kit/en/etapas/0-montar-o-dossie.txt)**: turns conversations and past posts into a client file and lists up to 10 questions you still need to ask the client.
+- **[Claude project instructions](kit/en/instrucoes-do-projeto.txt)**: tell Claude to read the client file before writing, follow its rules, and flag anything that still needs confirmation.
+- **[Monthly content prompts](kit/en/etapas)**: give you one ready-to-use prompt per step for the monthly content plan, scripts, captions, and three versions of an ad.
+- **[Separate review](kit/en/etapas/5-revisao.txt)**: asks the AI to respond to each piece with APPROVE, REVISE, or REJECT and show the rule, the relevant passage, and how to fix any issue.
+- **[Feedback that becomes a rule](kit/en/etapas/6-ajuste-do-cliente.txt)**: asks for the revised piece and gives you wording you can paste into the client file to capture the client’s preferences for future work.
+- **[Team desk](kit/mesa/index.html)**: puts all the prompts in one place with copy buttons and flags gaps in the client file, banned words, exceeded limits, and numbers that need confirmation.
+- **[Time tracking spreadsheet and calculator](kit/en/horas.csv)**: tracks time by step so the team desk can compare minutes per piece in your first month and your most recent month.
+
+**What else comes with the kit**
+
+- **[Team reference sheet](kit/en/folha-da-equipe.md)**: shows on one page what to paste at each step, what you’ll get back, and what to check before moving on.
+- **[Playbook](PLAYBOOK.en.md)**: walks you through building your first client file and tracking time through your second month, with checks and fixes for common problems.
+- **[Completed examples](exemplos)**: show client files for a fictional bakery and a fictional lawyer, pieces with issues, and a time tracking spreadsheet.
+- **[Tests and results (in Portuguese)](bancada/RESULTADOS.md)**: show what was tested with fictional clients, what failed, and what the limits are. You’ll need Node and Claude Code to rerun the tests.
+
 ## The process, from start to finish
 
 Who does the work? 🧠 You, with Claude by your side · ⚙️ The team desk, in your browser.

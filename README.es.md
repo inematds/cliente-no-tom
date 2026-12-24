@@ -22,6 +22,28 @@ Mesa del equipo, con un botón para copiar cada texto, en **https://inematds.git
 | **Playbook** | [PLAYBOOK.md](PLAYBOOK.es.md) | desde la primera ficha hasta el segundo mes de medición |
 | **Kit** | la carpeta [kit/](kit/) | plantilla de ficha, textos de las etapas, hoja del equipo y mesa |
 
+## Qué incluye el kit
+
+Este kit te ayuda a crear contenido con la IA para varios clientes, mantener la voz de cada uno y seguir un proceso que cualquiera del equipo puede repetir. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Plantilla de la ficha del cliente](kit/es/dossie-modelo.md)**: reúne en un archivo la voz, las reglas, los límites, los datos confirmados y los ejemplos de cada cliente.
+- **[Instrucción para armar la ficha](kit/es/etapas/0-montar-o-dossie.txt)**: convierte conversaciones y publicaciones anteriores en una ficha y enumera hasta 10 preguntas que todavía debes hacerle al cliente.
+- **[Instrucciones del proyecto en Claude](kit/es/instrucoes-do-projeto.txt)**: le indica a la IA que lea la ficha antes de escribir, cumpla las reglas y marque los datos que faltan por confirmar.
+- **[Instrucciones para crear el contenido del mes](kit/es/etapas)**: le piden a la IA el plan del mes, los guiones, los textos para acompañar las publicaciones y tres versiones de un anuncio, con una instrucción lista para cada etapa.
+- **[Revisión por separado](kit/es/etapas/5-revisao.txt)**: le pide a la IA que apruebe, pida una revisión o rechace cada pieza y que indique la regla, el fragmento correspondiente y cómo corregirlo.
+- **[El ajuste que se convierte en regla](kit/es/etapas/6-ajuste-do-cliente.txt)**: pide la pieza corregida y el texto listo para agregar a la ficha lo que el cliente quiere que se aplique en las próximas entregas.
+- **[Espacio de trabajo del equipo](kit/mesa/index.html)**: reúne las instrucciones con un botón para copiarlas y señala problemas en la ficha, palabras prohibidas, límites superados y números por confirmar.
+- **[Hoja de cálculo y registro de horas](kit/es/horas.csv)**: registra las horas por etapa, y el espacio de trabajo compara los minutos por pieza del primer mes con los del más reciente.
+
+**Qué más incluye**
+
+- **[Guía rápida del equipo](kit/es/folha-da-equipe.md)**: muestra en una página qué pegar en cada etapa, qué obtienes y qué revisar antes de seguir.
+- **[Playbook](PLAYBOOK.es.md)**: explica el proceso desde la primera ficha hasta el segundo mes de registro de horas, con pasos de revisión y soluciones para problemas comunes.
+- **[Ejemplos completos](exemplos)**: muestran las fichas de una panadería y una abogada ficticias, piezas con errores y una hoja de cálculo con el registro de horas.
+- **[Pruebas y resultados (en portugués)](bancada/RESULTADOS.md)**: muestran qué se probó con clientes ficticios, qué falló y qué límites se encontraron. Para repetir las pruebas necesitas Node y Claude Code.
+
 ## El proceso, de principio a fin
 
 🧠 Tú trabajas con ayuda de Claude · ⚙️ La mesa del equipo hace las comprobaciones en el navegador.
